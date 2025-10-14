@@ -8,11 +8,35 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <header>
-    <h1>GameStore</h1>
+  
+<header>
+    <div class="logo">IARA GAMES</div>
+
+    <nav class="menu-principal">
+      <a href="">INÍCIO</a>
+      <a href="Pages/jogos/index.html">LOJA</a>
+      <a href="#">SUPORTE</a>
+      <a href="">SOBRE</a>
+    </nav>
+
+    <nav class="login">
+      <a href="#">LOGIN</a>
+      <a href="#">CRIAR CONTA</a>
+    </nav>
   </header>
 
-  <main class="hero">
+
+<section class="texto-inicial"> 
+  <div class="boas-vindas"> 
+  <h1>Bem-vindo a nossa página de jogos</h1> 
+  <p>Explore os melhores games arcade brasileiros e apoie os BR!<p/>
+</div>
+</section> 
+  
+
+<div class="container">
+
+<section class="hero">
     <div class="game-card">
       <img src="../jogos/jogos/Alkimya Memories of the Last Alchemist.jpg" alt="Jogo 1">
       <h3>Alkimya Memories of the Last Alchemist</h3>
@@ -109,8 +133,21 @@
       <a href="#" class="buy-btn">Comprar</a>
     </div>
 
+</div>
 
 
-  </main>
+  </section>
 </body>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>© 2025 IARA GAMES — Todos os direitos reservados.</p>
+  </footer>
+
+</body>
+</html>
+
+
+
+
 </html>

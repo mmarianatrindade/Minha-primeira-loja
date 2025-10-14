@@ -1,148 +1,220 @@
 body {
-    color: rgb(255, 255, 255);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 30px;
-    text-align: center;
-    margin: 0; 
-    background-color: black;
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-.center-info {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-size: 15px;
-    }
-.loading-image {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 10px;
-}
-.parafusos {
-    position: center;
-    top: 0px;
-    bottom: 0px;
-    right: 90px; 
-    width: 1100px;
-    height: auto;
-    z-index: 1;
-    }
-.loading-image img {
-    width: 150px; 
-    height: auto; 
-}
-.manifesto {
-    position: absolute;
-    top: 100px;
-    left: 90px; 
-    width: 120px;
-    height: auto;
-    z-index: 2;
+  font-family: 'VT323', monospace;
+  font-size: 30px;
+  text-align: center;
+  margin: 0;
+  background-color: #0a0a23; /* fundo escuro */
+  color: #ffffff;             /* texto branco para contraste */
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.Turbinas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 0; 
-    pointer-events: none; 
-    z-index: 2;
+/* ========================= */
+/* HEADER / MENU */
+/* ========================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 20px 40px;
+  background-color: #0a0a23;
+  border-bottom: 2px solid #ff00c8;
+  gap: 20px;
 }
 
-.turbina-left {
-    position: absolute;
-    top: 100px;
-    left: 115px; 
-    width: 300px;
-    height: auto;
+.logo {
+  font-family: 'Arcade Classics', cursive;
+  font-size: 35px;
+  color: #ff00c8;
+  letter-spacing: 3px;
+  text-shadow: 0 0 8px #ff00c8;
 }
 
-.turbina-right {
-    position: absolute;
-    top: 1135px;
-    right: 300px; 
-    width: 300px;
-    height: auto;
-}
-.hero {
-    position: relative;
-    width: 100vw;           
-    height: 140vh;          
-    margin-top: 0%;
-    margin-bottom: 10%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-image: url('../Imagens/vetor\ chip.png');
-    background-size: 90%;
-    background-repeat: no-repeat;
-    background-position: center;
-    overflow: hidden;      
+.menu-principal, .login {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.top-links h1,
-.top-links h3 {
-    margin: 0;
-    line-height: 1.1;
-    color: rgb(255, 0, 242);
-}    
-.top-links {
-     position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    margin-top: 10px;
-    margin-bottom: 0px;
-}
-
-.menu-tripulantes {
-  position: absolute;
-  top: 105px;   
-  right: 300px; 
-  font-family: 'Orbitron', sans-serif;
-}
-
-.btn-tripulantes {
-  color: #ad2cad;   
-  font-size: 20px;
-  cursor: pointer;
-}
-
-.dropdown {
-  display: none;
-  list-style: none;
-  padding: 0;
-  margin: 5px 0 0 0;
-  position: absolute;
-  background: black;
-  border: 1px solid #ad2cad;
-}
-
-.dropdown li a {
-  display: block;
-  padding: 10px 20px;
-  color: #ad2cad;
+.menu-principal a, .login a {
   text-decoration: none;
-  transition: 0.3s;
+  font-size: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
 }
 
-.dropdown li a:hover {
-  background: #ad2cad;
-  color: black;
+/* cores seguras para daltônicos */
+.menu-principal a {
+  color: #00fff9;        /* azul neon */
+  background-color: #c00497; /* roxo neon */
 }
 
-.menu-tripulantes:hover .dropdown {
-  display: block;
+.login a {
+  color: #54cecc;        /* ciano claro */
+  background-color: #0e506e; /* azul escuro */
+}
+
+/* foco visível para navegação por teclado */
+a:focus, a:hover, .buy-btn:focus, .buy-btn:hover {
+  outline: 3px solid #ff00c8;
+  outline-offset: 3px;
+  background-color: #ff00c8;
+  color: #000;
+}
+
+/* ========================= */
+/* BOAS-VINDAS / HERO TEXTOS */
+/* ========================= */
+.boas-vindas {
+  color: #e5e2e5; /* título em neon rosa */
+  text-shadow: 0 0 8px #ff00c8;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.texto-sobre-os-jogos p {
+  color: #00fff9; /* azul neon */
+  font-size: 1.2rem;
+}
+
+/* ========================= */
+/* CONTAINER & HERO / GAME CARDS */
+/* ========================= */
+.container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #0a0a23;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #ff00c8;
+  max-height: 800px;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  padding: 4rem 2rem;
+}
+
+.hero .texto-sobre-os-jogos {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.hero .texto-sobre-os-jogos h1 {
+  color: #fdfbfd;
+  text-shadow: 0 0 10px #ec1fc0, 0 0 20px #c0129a;
+  font-family: 'Arcade Classics', cursive;
+  font-size: 2rem;
+}
+
+/* ========================= */
+/* GAME CARDS */
+/* ========================= */
+.game-card {
+  background: #0e506e;             /* azul escuro */
+  border: 2px solid #ffffff;       /* borda visível para daltônicos */
+  border-radius: 15px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(8, 146, 180, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-height: 20px;
+}
+
+.game-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.game-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+}
+
+.game-card p {
+  font-size: 1rem;
+  color: #cccccc;
+  margin-bottom: 1rem;
+}
+
+.game-card .texto-sobre-os-jogos {
+  background-color: #ffffffcc;
+  color: #00fff9;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.price {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #0f0; /* verde */
+  text-shadow: 0 0 3px #000; /* legibilidade para daltônicos */
+  margin-bottom: 1rem;
+}
+
+.buy-btn {
+  display: inline-block;
+  background: #c00497;
+  color: #ffffff;
+  font-size: 1rem;
+  text-decoration: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+/* Hover nos cards */
+.game-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+}
+
+/* ========================= */
+/* RESPONSIVIDADE */
+/* ========================= */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    align-items: center;
+    padding: 6rem 1rem;
+  }
+
+  .game-card {
+    width: 100%;
+    max-width: 350px;
+  }
+}
+
+/* ========================= */
+/* RODAPÉ */
+/* ========================= */
+footer {
+  color: #ff00c8;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  text-align: center;
 }

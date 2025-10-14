@@ -1,84 +1,124 @@
-/* ===================== */
-/* RESET E GERAL */
-/* ===================== */
-* {
+/* ========================= */
+/* BASE & BODY */
+/* ========================= */
+body {
+  font-family: 'VT323', monospace;
+  font-size: 30px;
+  text-align: center;
   margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html, body {
-    height: 100%;
-  font-family: 'Orbitron', sans-serif;
-  background-image: url("../Imagens/Background.png");
-  background-size: cover;
+  background-color: #0a0a23; /* fundo escuro */
+  color: #ffffff;             /* texto branco para contraste */
+  background-size: contain;
   background-position: center;
-  background-attachment: fixed;
-  color: #000000;
-  line-height: 1.5;
+  background-repeat: no-repeat;
 }
 
-/* ===================== */
-/* HEADER */
-/* ===================== */
+/* ========================= */
+/* HEADER / MENU */
+/* ========================= */
 header {
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding: 1rem 2rem;
-  background: rgba(0, 0, 0, 0.7);
   display: flex;
   justify-content: space-between;
-  text-align: center;
-  z-index: 100;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 20px 40px;
+  background-color: #0a0a23;
+  border-bottom: 2px solid #ff00c8;
+  gap: 20px;
 }
 
-header h1 {
-  font-size: 1.8rem;
-  text-align: center;
-  font-weight: 700;
-  color: #fff;
+.logo {
+  font-family: 'Arcade Classics', cursive;
+  font-size: 35px;
+  color: #ff00c8;
+  letter-spacing: 3px;
+  text-shadow: 0 0 8px #ff00c8;
 }
 
-nav a {
-  color: #bbb;
-  margin-left: 1.5rem;
+.menu-principal, .login {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.menu-principal a, .login a {
   text-decoration: none;
+  font-size: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 25px;
   transition: all 0.3s ease;
-  font-weight: 600;
 }
 
-nav a:hover {
-  color: #ff4c29;
-  text-shadow: 0 0 10px #ff4c29;
+/* cores seguras para daltônicos */
+.menu-principal a {
+  color: #00fff9;        /* azul neon */
+  background-color: #c00497; /* roxo neon */
 }
 
-/* ===================== */
-/* HERO */
-/* ===================== */
+.login a {
+  color: #54cecc;        /* ciano claro */
+  background-color: #0e506e; /* azul escuro */
+}
+
+/* foco visível para navegação por teclado */
+a:focus, a:hover, .buy-btn:focus, .buy-btn:hover {
+  outline: 3px solid #ff00c8;
+  outline-offset: 3px;
+  background-color: #ff00c8;
+  color: #000;
+}
+
+/* ========================= */
+/* BOAS-VINDAS / HERO TEXTOS */
+/* ========================= */
+.boas-vindas {
+  color: #e5e2e5; /* título em neon rosa */
+  text-shadow: 0 0 8px #ff00c8;
+  padding: 60px 20px;
+}
+
+.texto-sobre-os-jogos p {
+  color: #00fff9; /* parágrafos em azul neon */
+  font-size: 1.2rem;
+}
+
+/* ========================= */
+/* CONTAINER & HERO / GAME CARDS */
+/* ========================= */
+.container {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #0a0a23;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #ff00c8;
+}
+
 .hero {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: flex-start;
   gap: 2rem;
-  padding: 8rem 2rem 4rem; /* espaço para não colar no header */
-  min-height: 100vh;
+  padding: 3rem 1rem 2rem;
+  min-height: 50vh;
 }
 
-/* ===================== */
-/* GAME CARDS */
-/* ===================== */
 .game-card {
-  background: rgba(0, 0, 0, 0.8);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0e506e;             /* azul escuro */
+  border: 2px solid #ffffff;       /* borda visível para daltônicos */
   border-radius: 15px;
-  padding: 1.5rem;
   width: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+  padding: 1.5rem;
+  box-shadow: 0 4px 10px rgba(8, 146, 180, 0.6);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-height: 20px;
 }
 
 .game-card img {
@@ -90,12 +130,12 @@ nav a:hover {
 .game-card h3 {
   font-size: 1.4rem;
   margin-bottom: 0.5rem;
-  color: #fff;
+  color: #ffffff;
 }
 
 .game-card p {
   font-size: 1rem;
-  color: #ccc;
+  color: #cccccc;
   margin-bottom: 1rem;
 }
 
@@ -103,23 +143,21 @@ nav a:hover {
   font-size: 1.3rem;
   font-weight: bold;
   color: #0f0; /* verde para preço */
+  text-shadow: 0 0 3px #000; /* aumenta legibilidade */
   margin-bottom: 1rem;
 }
 
 .buy-btn {
   display: inline-block;
-  background: #ff4c29;
-  color: #fff;
+  background: #c00497;
+  color: #ffffff;
   font-size: 1rem;
   text-decoration: none;
   padding: 0.6rem 1.4rem;
   border-radius: 8px;
+  font-weight: bold;
+  text-transform: uppercase;
   transition: all 0.3s ease;
-}
-
-.buy-btn:hover {
-  background: #ff7849;
-  box-shadow: 0 0 15px #ff7849;
 }
 
 /* Hover nos cards */
@@ -128,9 +166,9 @@ nav a:hover {
   box-shadow: 0 8px 25px rgba(0,0,0,0.7);
 }
 
-/* ===================== */
+/* ========================= */
 /* RESPONSIVIDADE */
-/* ===================== */
+/* ========================= */
 @media (max-width: 768px) {
   .hero {
     flex-direction: column;
@@ -142,4 +180,14 @@ nav a:hover {
     width: 100%;
     max-width: 350px;
   }
+}
+
+/* ========================= */
+/* RODAPÉ */
+/* ========================= */
+footer {
+  color: #ff00c8;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  text-align: center;
 }

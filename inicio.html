@@ -1,46 +1,81 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web DZN Spaceship</title>
-    <link rel="stylesheet" href="CSS/style.css">
-     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web DZN Spaceship</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
-<body>
-    <section class="hero">
-  <div class="content">
-    <div class="top-links">
-  <h3>WEB DZN SPACESHIP</h3>
-</div>
-   <div class="Turbinas">
-      <img src="Imagens/turbinas.png" class="turbina-right" alt="Turbina 1">
-</div>
-<div class="manifesto">
-    <img src="Imagens/manifesto.png" class="manifesto" alt="Manifesto">
-</div>
-    <div class="center-info">
-        <div class="loading-image">
-      <img src="Imagens/loading.png" class="load" alt="loading-image">
-      </div>
-      <h2 class="loading">BEM VINDOS AO NOSSO MUNDO, EM BREVE NOVIDADES</h2>
-      <dl>
-        <dt> Mariana Rodrigues Trindade da Silva RM:567137</dt>
-      </dl>
-    </div>
-    <div class="parafusos">
-      <img src="Imagens/parafusos.png" class="parafusos" alt="Parafusos">
-      </div>
-  </div>
-  <div class="menu-tripulantes">
-  <span class="btn-tripulantes">NOSSOS JOGOS ▾</span>
-  <ul class="dropdown">
-    <li><a href="Pages/jogos/index.html">Game Store</a></li>
-    <li><a href="Pages/Mariana/HTML/mariana.html">Mariana</a></li>
-  </ul>
-</div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">IARA GAMES</div>
+
+    <nav class="menu-principal">
+      <a href="inicio.html">INÍCIO</a>
+      <a href="Pages/jogos/jogos.html">LOJA</a>
+      <a href="#">SUPORTE</a>
+      <a href="Pages/Mariana/mariana.html">SOBRE</a>
+    </nav>
+
+    <nav class="login">
+      <a href="Pages/CADASTRO/Login.html">LOGIN</a>
+      <a href="Pages/CADASTRO/Login.html">CRIAR CONTA </a> 
+    </nav>
+  </header>
+
 
   
-</section>
+<section class="texto-inicial"> 
+  <div class="boas-vindas"> 
+  <h1>Bem-vindo à IARA GAMES!</h1> 
+  <p>Explore os melhores games arcade brasileiros do momento. Embarque nessa aventura!.<p/>
+</div>
+</section> 
+
+<div class="container">
+<section class="hero">
+      <div class="texto-sobre-os-jogos"> 
+  <h1>CONHEÇA NOSSOS JOGOS</h1> 
+    </div>
+
+    <div class="game-card">
+      <img src="Pages/jogos/jogos/Alkimya Memories of the Last Alchemist.jpg" 
+      alt="Capa do jogo Alkimya: uma alquimista mexendo em frascos de poções mágicas, cenário místico ao fundo">
+      <h3>Alkimya Memories of the Last Alchemist</h3>
+      <p>Misture magia e alquimia para reescrever destinos</p>
+      <div class="price">R$ 49,90</div>
+      <a href="#" class="buy-btn">Comprar</a>
+    </div>
+
+    <div class="game-card">
+      <img src="Pages/jogos/jogos/Aritana e a Pena da Harpia.jpg" 
+      alt="Capa do jogo Aritana: um indígena com arco e flecha em floresta amazônica, com uma harpia ao fundo">
+      <h3>Aritana e a Pena da Harpia</h3>
+      <p>Uma jornada mística inspirada nas raízes brasileiras.</p>
+      <div class="price">R$ 24,90</div>
+      <a href="#" class="buy-btn">Comprar</a>
+    </div>
+
+    <div class="game-card">
+      <img src="Pages/jogos/jogos/Blazing Chrome PC.png" alt="Capa do jogo Blazing Chrome: robôs e soldados em batalha futurista, estilo retrô de arcade">
+      <h3>Blazing Chrome</h3>
+      <p>Explosões retrô, ação sem limites.</p>
+      <div class="price">R$ 59,90</div>
+      <a href="#" class="buy-btn">Comprar</a>
+    </div>
+
+
+  </section>
+
+
+ </div>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>© 2025 IARA GAMES — Todos os direitos reservados.</p>
+  </footer>
+
 </body>
 </html>

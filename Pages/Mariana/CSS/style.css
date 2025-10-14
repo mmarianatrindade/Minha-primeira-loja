@@ -1,167 +1,137 @@
 body {
-    color: white;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 30px;
-    text-align: center;
-    margin: 0; 
-    background-image: url("../Image/fundomari.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+  font-family: 'VT323', monospace;
+  font-size: 30px;
+  text-align: center;
+  margin: 0;
+  background-color: #0a0a23; /* fundo escuro */
+  color: #ffffff;             /* texto branco para contraste */
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.hero {
-    position: relative;
-    width: 100vw;           
-    height: 140vh;          
-    margin-top: 0%;
-    margin-bottom: 10%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-image: url("../Image/chipvetor.svg");
-    background-size: 90%;
-    background-repeat: no-repeat;
-    background-position: center;
-    overflow: hidden;      
+/* ========================= */
+/* HEADER / MENU */
+/* ========================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 20px 40px;
+  background-color: #0a0a23;
+  border-bottom: 2px solid #ff00c8;
+  gap: 20px;
 }
 
-.hero .content {
-    position: relative;
-    width: 80%;
-    height: 100%;
-    margin: 0 auto;
-    text-align: center;
-    z-index: 1;
+.logo {
+  font-family: 'Arcade Classics', cursive;
+  font-size: 35px;
+  color: #ff00c8;
+  letter-spacing: 3px;
+  text-shadow: 0 0 8px #ff00c8;
 }
 
-.top-links {
-    position: absolute;
-    top: 70px;
-    left: 35%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: -10px;
-    margin-bottom: 0px;
+.menu-principal, .login {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.Turbinas {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 0; 
-    pointer-events: none; 
-    z-index: 2;
+.menu-principal a, .login a {
+  text-decoration: none;
+  font-size: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
 }
 
-.turbina-left {
-    position: absolute;
-    top: 100px;
-    left: 115px; 
-    width: 300px;
-    height: auto;
+/* cores seguras para daltônicos */
+.menu-principal a {
+  color: #00fff9;          /* azul neon */
+  background-color: #c00497; /* roxo neon */
 }
 
-.turbina-right {
-    position: absolute;
-    top: 100px;
-    right: 115px; 
-    width: 300px;
-    height: auto;
+.login a {
+  color: #54cecc;          /* ciano claro */
+  background-color: #0e506e; /* azul escuro */
 }
 
-.parafusos {
-    position: absolute;
-    top: 60px;
-    right: 10px; 
-    width: 1150px;
-    height: auto;
-    z-index: 2;
-}
-.btn-web {
-    font-size: 48px;
-    font-weight: 700;
-    padding: 12px 32px;
-    border-radius: 8px;
-    background: rgba(75, 204, 23, 0);
-    color: white;
-    text-decoration: none;
-    transition: background 0.2s;
+/* foco visível para teclado / leitores de tela */
+a:focus, a:hover {
+  outline: 3px solid #ff00c8;
+  outline-offset: 3px;
+  background-color: #ff00c8;
+  color: #000;
 }
 
-.btn-web:hover {
-    background: rgba(255, 255, 255, 0);
+/* ========================= */
+/* BOAS-VINDAS / TEXTO INICIAL */
+/* ========================= */
+.boas-vindas {
+  color: #e5e2e5; /* neon rosa */
+  text-shadow: 0 0 8px #ff00c8;
+  padding: 10px 10px;
+  text-align: center;
 }
 
-.btn-fiap {
-    font-size: 32px;
-    font-weight: 600;
-    padding: 8px 24px;
-    border-radius: 8px;
-    background: rgba(152, 71, 71, 0);
-    color: white;
-    text-decoration: none;
-    transition: background 0.2s;
+.texto-sobre-os-jogos p {
+  color: #00fff9; /* azul neon */
+  font-size: 1.2rem;
 }
 
-.btn-fiap:hover {
-    background: rgba(255, 255, 255, 0);
+/* ========================= */
+/* SOBRE MIM / CONTAINER */
+/* ========================= */
+.sobre-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 4rem auto;
+  padding: 3rem;
+  background-color: #0a0a23;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #ff00c8;
+  flex-wrap: wrap; /* garante responsividade */
 }
 
-.center-info {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+/* Foto de perfil */
+.foto-perfil img {
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #ff00c8;
+  box-shadow: 0 0 20px #ff00c8;
+  transition: transform 0.3s ease;
 }
 
-.center-info .nome {
-    font-size: 60px;
-    font-weight: 700;
-    margin-bottom: 20px;
+.foto-perfil img:hover, .foto-perfil img:focus {
+  transform: scale(1.05);
+  outline: 3px solid #ff00c8; /* destaque de foco para teclado */
+  outline-offset: 3px;
 }
 
-.center-info .rm {
-    font-size: 28px;
-    font-weight: 400;
-    margin-top: 10px;
-}
-.ficha {
-    position: relative;
-    width: 100vw;
-    height: 140vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-image: url("../Image/vetores2.png");
-    background-size: 90%;
-    background-repeat: no-repeat;
-    background-position: center;
-    padding: 0; 
+/* Texto sobre o perfil */
+.texto-sobre {
+  color: #ffffff;
+  max-width: 700px;
+  text-align: left;
 }
 
-.ficha-content {
-    position: absolute;
-    top: 45%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 80%;
-    text-align: justify;
-    z-index: 1;
+.texto-sobre h2 {
+  color: #ff00c8;
+  text-shadow: 0 0 10px #ff00c8;
+  margin-bottom: 1rem;
+  font-size: 2rem;
 }
-.ficha-title {
-    position: absolute;
-    top: 9%;
-    left: 13%;
-    transform: translate(-50%, -50%);
-    width: 80%;
-    text-align: center;
-    z-index: 1;
+
+.texto-sobre p {
+  color: #fbffff;
+  font-size: 1.2rem;
+  line-height: 1.6;
 }

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web DZN Spaceship</title>
+  <link rel="stylesheet" href="CSS/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">IARA GAMES</div>
+
+    <nav class="menu-principal">
+      <a href="inicio.html">INÍCIO</a>
+      <a href="Pages/jogos/jogos.html">LOJA</a>
+      <a href="#">SUPORTE</a>
+      <a href="Pages/Mariana/mariana.html">SOBRE</a>
+    </nav>
+
+    <nav class="login">
+      <a href="#">LOGIN</a>
+      <a href="#">CRIAR CONTA</a>
+    </nav>
+  </header>
+
+
+
+ <section class="texto-inicial"> 
+  <div class="boas-vindas"> 
+  <h1>SOBRE NÓS</h1> 
+  <p>Nossa ideia se iniciou com um trabalho de Universidade e agora impacta o Brasil!<p/>
+  </div>
+</section>  
+
+
+
+<section class="sobre-container">
+  <div class="foto-perfil">
+    <img src="Image/mariana_foto.jpg" alt="Foto de Mariana Trindade, mulher jovem
+    ">
+  </div>
+
+  <div class="texto-sobre">
+<h2>Mariana Trindade</h2>
+    <h3>UX Designer | Front-end Developer</h3>     
+    <p>Sou uma profissional com experiência em produtos e experiência do cliente, movida pela paixão de buscar soluções digitais funcionais e intuitivas.
+      Todos os dias busco me aprofundar meus conhecimentos em UX Design, comportamento humano, programação e ferramentas que me permite transformar ideias em soluções
+                    digitais. Meu foco está em entender as necessidades do usuário, estruturar jornadas que façam sentido e contribuir para produtos que sejam ao mesmo tempo
+                    eficientes e agradáveis de usar.</p>
+  </div>
+</section>
+
+
+
+</body>
+</html>

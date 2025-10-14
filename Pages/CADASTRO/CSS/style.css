@@ -1,0 +1,208 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: radial-gradient(circle at top, #0a0a23 0%, #000010 100%);
+  color: #ffffff;
+  font-size: 20px;
+  text-align: center;
+  min-height: 100vh;
+}
+
+/* ========================= */
+/* HEADER / MENU */
+/* ========================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 20px 40px;
+  background-color: #0a0a23;
+  border-bottom: 2px solid #ff00c8;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'VT323', monospace;
+  font-size: 35px;
+  color: #ff00c8;
+  text-shadow: 0 0 8px #ff00c8;
+  letter-spacing: 3px;
+}
+
+.menu-principal,
+.login {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.menu-principal a,
+.login a {
+  text-decoration: none;
+  font-size: 22px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 25px;
+  padding: 8px 16px;
+  transition: all 0.3s ease;
+}
+
+/* cores seguras para daltônicos */
+.menu-principal a {
+  color: #00fff9;
+  background: #c00497;
+}
+
+.menu-principal a:hover,
+.menu-principal a:focus {
+  background: #ff00c8;
+  box-shadow: 0 0 10px #ff00c8;
+  outline: 3px solid #ff00c8;
+  outline-offset: 3px;
+}
+
+.login a {
+  color: #54cecc;
+  background: #0e506e;
+  border-radius: 50px;
+}
+
+.login a:hover,
+.login a:focus {
+  background: #00fff9;
+  color: #0a0a23;
+  outline: 3px solid #00fff9;
+  outline-offset: 3px;
+}
+
+/* ========================= */
+/* TEXTO INICIAL / BOAS-VINDAS */
+/* ========================= */
+.boas-vindas {
+  color: #e5e2e5;
+  text-shadow: 0 0 8px #ff00c8;
+  padding: 20px;
+  text-align: center;
+}
+
+.texto-sobre-os-jogos p {
+  color: #00fff9;
+  font-size: 1.2rem;
+}
+
+/* ========================= */
+/* SOBRE MIM / SEÇÃO CONTAINER */
+/* ========================= */
+.sobre-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 4rem auto;
+  padding: 3rem;
+  background-color: #0a0a23;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #ff00c8;
+  flex-wrap: wrap;
+}
+
+/* ========================= */
+/* LOGIN BOX / FORMULÁRIO */
+/* ========================= */
+.login-box {
+  background: rgba(16, 16, 54, 0.9);
+  border: 2px solid #ff00c8;
+  border-radius: 20px;
+  padding: 3rem;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255, 0, 200, 0.5);
+  margin: 3rem auto;
+}
+
+h1 {
+  color: #ff00c8;
+  text-shadow: 0 0 10px #ff00c8;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  color: #00fff9;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.input-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+label {
+  color: #ff00c8;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 2px solid #00fff9;
+  background: #1a1a40;
+  color: #fff;
+  font-size: 1rem;
+}
+
+input:focus {
+  border-color: #ff00c8;
+  box-shadow: 0 0 8px #ff00c8;
+  outline: 3px solid #ff00c8;
+  outline-offset: 2px;
+}
+
+button {
+  background: linear-gradient(90deg, #c00497, #ff00c8);
+  border: none;
+  color: #fff;
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover,
+button:focus {
+  background: linear-gradient(90deg, #00fff9, #ff00c8);
+  box-shadow: 0 0 15px #00fff9;
+  outline: 3px solid #00fff9;
+  outline-offset: 2px;
+}
+
+/* ========================= */
+/* REGISTER TEXT / LINKS ADICIONAIS */
+/* ========================= */
+.register-text {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.register-text a {
+  color: #00fff9;
+  text-decoration: none;
+}
+
+.register-text a:hover,
+.register-text a:focus {
+  color: #ff00c8;
+  outline: 3px solid #ff00c8;
+  outline-offset: 2px;
+}
