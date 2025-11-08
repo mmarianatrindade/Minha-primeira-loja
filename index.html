@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0B1026">
+  <title>IARA GAMES — Início</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Audiowide&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/custom.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container align-items-center">
+      <a class="navbar-brand brand d-flex align-items-center" href="index.html">
+        <img src="img/logo.png" alt="Logo da IARA GAMES">
+      </a>
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center center-nav" id="navMain">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/loja.html">Loja</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/suporte.html">Suporte</a></li>
+          <li class="nav-item"><a class="nav-link" href="pages/sobre.html">Sobre</a></li>
+        </ul>
+      </div>
+      <div class="right-actions d-none d-lg-flex gap-2 ms-3">
+        <a class="btn btn-pill" href="pages/login.html">Login</a>
+        <a class="btn btn-pill" href="pages/login.html">Criar conta</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="conteudo" class="pb-5">
+  <section class="container text-center mt-5">
+    <h1 class="display-5 title-glow">Bem-vindo à IARA GAMES!</h1>
+    <p class="mt-3 text-uppercase" style="letter-spacing:.05rem;color:#e3e3ff;">
+      Explore os melhores games arcade brasileiros do momento. Embarque nessa aventura!
+    </p>
+  </section>
+  <section class="container my-5">
+    <div class="boxed-panel">
+      <h2 class="h4 text-center title-glow mb-4">CONHEÇA NOSSOS JOGOS</h2>
+      <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+          <article class="card h-100">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv9IWHe1AVrNObFRt3ZhdH6J9y5u4HE3hVqg&s" class="card-img-top" alt="Capa do jogo Alkimya com cenário de fantasia">
+            <div class="card-body d-flex flex-column">
+              <div class="mb-2"><span class="badge badge-pill">Aventura</span></div>
+              <h3 class="h5 fw-bold">Alkimya Memories of the Last Alchemist</h3>
+              <p>Misture magia e alquimia para reescrever destinos</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="price">R$ 49,90</span>
+                <a class="btn btn-buy" href="pages/loja.html" data-bs-toggle="modal" data-bs-target="#detalhesAlkimya">Comprar</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card h-100">
+            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/314360/capsule_616x353_portuguese.jpg?t=1698107127" class="card-img-top" alt="Capa do jogo Aritana com personagem principal">
+            <div class="card-body d-flex flex-column">
+              <div class="mb-2"><span class="badge badge-pill">Plataforma</span></div>
+              <h3 class="h5 fw-bold">Aritana e a Pena da Harpia</h3>
+              <p>Uma jornada mística inspirada nas raízes brasileiras</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="price">R$ 24,90</span>
+                <a class="btn btn-buy" href="pages/loja.html" data-bs-toggle="modal" data-bs-target="#detalhesAritana">Comprar</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="col">
+          <article class="card h-100">
+            <img src="https://fanatical.imgix.net/product/original/4e980171-7b57-403d-84e1-8fbc8caf45f9.jpeg?auto=compress,format&w=870&fit=crop&h=489" class="card-img-top" alt="Capa do jogo Blazing Chrome com ação retrô">
+            <div class="card-body d-flex flex-column">
+              <div class="mb-2"><span class="badge badge-pill">Ação</span></div>
+              <h3 class="h5 fw-bold">Blazing Chrome</h3>
+              <p>Explosões retrô, ação sem limites</p>
+              <div class="mt-auto d-flex justify-content-between align-items-center">
+                <span class="price">R$ 59,90</span>
+                <a class="btn btn-buy" href="pages/loja.html" data-bs-toggle="modal" data-bs-target="#detalhesBlazing">Comprar</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modais de detalhes (Bootstrap) -->
+<div class="modal fade" id="detalhesAlkimya" tabindex="-1" aria-labelledby="detalhesAlkimyaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-body">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="detalhesAlkimyaLabel">Alkimya — Detalhes</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Gerencie recursos e crie poções únicas para avançar na história.</p>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-primary" href="pages/loja.html">Ir para a loja</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="detalhesAritana" tabindex="-1" aria-labelledby="detalhesAritanaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-body">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="detalhesAritanaLabel">Aritana — Detalhes</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Explore florestas, desvie de armadilhas e descubra segredos.</p>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-primary" href="pages/loja.html">Ir para a loja</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="detalhesBlazing" tabindex="-1" aria-labelledby="detalhesBlazingLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-body">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="detalhesBlazingLabel">Blazing Chrome — Detalhes</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <p>Ação intensa contra máquinas dominantes — coop local e armas poderosas.</p>
+      </div>
+      <div class="modal-footer">
+        <a class="btn btn-primary" href="pages/loja.html">Ir para a loja</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<footer class="py-3 text-center">
+  <div class="container small">© 2025 IARA GAMES — Todos os direitos reservados.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
