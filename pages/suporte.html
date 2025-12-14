@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>IARA GAMES — Suporte</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Audiowide&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/custom.css" rel="stylesheet">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<header>
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container align-items-center">
+      <a class="navbar-brand brand d-flex align-items-center" href="../index.html">
+        <img src="../img/logo.png" alt="Logo da IARA GAMES">
+      </a>
+      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center center-nav" id="navMain">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="../pages/loja.html">Loja</a></li>
+          <li class="nav-item"><a class="nav-link" href="../pages/suporte.html" aria-current="page">Suporte</a></li>
+          <li class="nav-item"><a class="nav-link" href="../pages/sobre.html">Sobre</a></li>
+        </ul>
+      </div>
+      <div class="right-actions d-none d-lg-flex gap-2 ms-3">
+        <a class="btn btn-pill" href="../pages/login.html">Login</a>
+        <a class="btn btn-pill" href="../pages/login.html">Criar conta</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="conteudo" class="pb-5">
+  <section class="container text-center mt-5">
+    <h1 class="display-5 title-glow">Suporte</h1>
+    <p class="mt-3">Precisa de ajuda? Fale com a gente.</p>
+  </section>
+  <section class="container my-5">
+    <div class="boxed-panel">
+      <form id="supportForm" class="row g-3 needs-validation" novalidate aria-label="Formulário de suporte">
+
+        <!-- Progresso (UX) -->
+        <div class="col-12">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="small helper-muted">Progresso do chamado</span>
+            <span id="progressLabel" class="small fw-semibold">0%</span>
+          </div>
+          <div class="progress mt-2" role="progressbar" aria-label="Progresso do formulário" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div id="progressBar" class="progress-bar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <label for="nome" class="form-label">Nome</label>
+          <input id="nome" class="form-control" placeholder="Seu nome" required>
+          <div class="invalid-feedback">Por favor, informe seu nome.</div>
+        </div>
+        <div class="col-md-6">
+          <label for="email" class="form-label">E-mail</label>
+          <input id="email" type="email" class="form-control" placeholder="seu@email.com" required>
+          <div class="invalid-feedback">Informe um e-mail válido.</div>
+        </div>
+
+        <!-- Categoria + Prioridade (condicional) -->
+        <div class="col-md-6">
+          <label for="categoria" class="form-label">Categoria</label>
+          <select id="categoria" class="form-select" required>
+            <option value="" selected>Selecione…</option>
+            <option value="compra">Compra / Pagamento</option>
+            <option value="tecnico">Problema técnico</option>
+            <option value="conta">Conta / Login</option>
+            <option value="sugestao">Sugestão</option>
+          </select>
+          <div class="invalid-feedback">Selecione uma categoria.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label d-block">Prioridade</label>
+          <div class="btn-group" role="group" aria-label="Prioridade do chamado">
+            <input type="radio" class="btn-check" name="prioridade" id="prioNormal" value="normal" autocomplete="off" checked>
+            <label class="btn btn-outline-info" for="prioNormal">Normal</label>
+
+            <input type="radio" class="btn-check" name="prioridade" id="prioAlta" value="alta" autocomplete="off">
+            <label class="btn btn-outline-warning" for="prioAlta">Alta</label>
+          </div>
+          <div id="slaText" class="form-text helper-muted">Resposta estimada: até 24h úteis.</div>
+        </div>
+
+        <!-- Campos condicionais -->
+        <div class="col-md-6 d-none" id="pedidoWrap">
+          <label for="pedido" class="form-label">Número do pedido</label>
+          <input id="pedido" class="form-control" placeholder="Ex.: IG-12345">
+          <div class="invalid-feedback">Informe o número do pedido (mín. 5 caracteres).</div>
+        </div>
+        <div class="col-md-6 d-none" id="plataformaWrap">
+          <label for="plataforma" class="form-label">Plataforma</label>
+          <select id="plataforma" class="form-select">
+            <option value="" selected>Selecione…</option>
+            <option value="windows">PC (Windows)</option>
+            <option value="linux">PC (Linux)</option>
+            <option value="mac">Mac</option>
+            <option value="ps">PlayStation</option>
+            <option value="xbox">Xbox</option>
+            <option value="switch">Nintendo Switch</option>
+            <option value="mobile">Mobile</option>
+          </select>
+          <div class="invalid-feedback">Selecione a plataforma.</div>
+        </div>
+
+        <div class="col-12">
+          <label for="assunto" class="form-label">Assunto</label>
+          <input id="assunto" class="form-control" placeholder="Ex.: Problema com compra" list="assuntosSugestao" required>
+          <datalist id="assuntosSugestao"></datalist>
+          <div class="invalid-feedback">Descreva o assunto.</div>
+        </div>
+        <div class="col-12">
+          <div class="d-flex justify-content-between align-items-center">
+            <label for="mensagem" class="form-label mb-0">Mensagem</label>
+            <span class="small helper-muted"><span id="msgCount">0</span>/500</span>
+          </div>
+          <textarea id="mensagem" class="form-control" rows="5" maxlength="500" placeholder="Descreva o que aconteceu" required></textarea>
+          <div id="msgHint" class="form-text helper-muted">Dica: inclua passos para reproduzir, prints e horário aproximado.</div>
+          <div class="invalid-feedback">Escreva sua mensagem.</div>
+        </div>
+        <div class="col-12">
+          <div class="d-flex gap-2 flex-wrap align-items-center">
+            <button id="btnEnviar" class="btn btn-buy" type="submit">
+              <span class="btn-label">Enviar</span>
+              <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
+            </button>
+            <button id="btnLimpar" class="btn btn-pill" type="button">Limpar</button>
+            <span id="draftStatus" class="small helper-muted ms-auto" aria-live="polite"></span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ com busca (JS) -->
+  <section class="container my-5">
+    <div class="boxed-panel">
+      <h2 class="h4 text-center title-glow mb-4">Perguntas frequentes</h2>
+      <div class="row g-3 mb-3">
+        <div class="col-md-6 mx-auto">
+          <label for="faqSearch" class="form-label">Buscar no FAQ</label>
+          <input id="faqSearch" class="form-control" placeholder="Digite palavras-chave (ex.: pedido, login, pix)" aria-describedby="faqHelp">
+          <div id="faqHelp" class="form-text helper-muted">A busca filtra perguntas e respostas em tempo real.</div>
+        </div>
+      </div>
+
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header" id="faq1h">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
+              Como acompanhar um pedido?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse" aria-labelledby="faq1h" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Vá em <strong>Loja</strong> e confira o status do pedido. Se precisar, informe o <strong>número do pedido</strong> no formulário acima.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header" id="faq2h">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+              Esqueci minha senha. E agora?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2h" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Use a tela de <strong>Login</strong> para recuperar o acesso. Se não funcionar, selecione <strong>Conta / Login</strong> no suporte.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item faq-item">
+          <h2 class="accordion-header" id="faq3h">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+              Meu jogo travou. O que enviar no suporte?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3h" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Informe a <strong>plataforma</strong>, o que você estava fazendo, e os passos para reproduzir. Prints ajudam muito.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p id="faqEmpty" class="text-center small helper-muted d-none mb-0 mt-3">Nenhum resultado encontrado.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="py-3 text-center">
+  <div class="container small">© 2025 IARA GAMES — Todos os direitos reservados.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/suporte.js"></script>
+
+<!-- Toast (Bootstrap) -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="toastSucesso" class="toast text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">Mensagem enviada. Protocolo: <strong id="protocoloToast">—</strong></div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar"></button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de resumo (Bootstrap) -->
+<div class="modal fade" id="modalResumo" tabindex="-1" aria-labelledby="modalResumoLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content bg-body">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="modalResumoLabel">Chamado criado</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <p class="mb-1">Protocolo: <strong id="protocoloModal">—</strong></p>
+        <p class="mb-3 helper-muted">Guarde esse número para acompanhamento.</p>
+        <div class="boxed-panel p-3">
+          <h3 class="h6 title-glow mb-3">Resumo enviado</h3>
+          <ul class="mb-0">
+            <li><strong>Categoria:</strong> <span id="resCategoria">—</span></li>
+            <li><strong>Prioridade:</strong> <span id="resPrioridade">—</span></li>
+            <li><strong>Assunto:</strong> <span id="resAssunto">—</span></li>
+            <li><strong>E-mail:</strong> <span id="resEmail">—</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-pill" data-bs-dismiss="modal">Fechar</button>
+        <a class="btn btn-buy" href="suporte.html">Abrir novo chamado</a>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

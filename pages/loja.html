@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="dark" name="color-scheme" />
+    <title>IARA GAMES — Loja</title>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Audiowide&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link href="../css/custom.css" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <header>
+      <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container align-items-center">
+          <a
+            class="navbar-brand brand d-flex align-items-center"
+            href="../index.html"
+          >
+            <img alt="Logo da IARA GAMES" src="../img/logo.png" />
+          </a>
+          <button
+            aria-controls="navMain"
+            aria-expanded="false"
+            aria-label="Alternar navegação"
+            class="navbar-toggler ms-auto"
+            data-bs-target="#navMain"
+            data-bs-toggle="collapse"
+            type="button"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div
+            class="collapse navbar-collapse justify-content-center center-nav"
+            id="navMain"
+          >
+            <ul class="navbar-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="../index.html">Início</a>
+              </li>
+              <li class="nav-item">
+                <a
+                  aria-current="page"
+                  class="nav-link"
+                  href="../pages/loja.html"
+                  >Loja</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="../pages/suporte.html">Suporte</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="../pages/sobre.html">Sobre</a>
+              </li>
+            </ul>
+          </div>
+          <div class="right-actions d-none d-lg-flex gap-2 ms-3">
+            <a class="btn btn-pill" href="../pages/login.html">Login</a>
+            <a class="btn btn-pill" href="../pages/login.html">Criar conta</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main id="conteudo">
+      <section class="container mt-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a href="../index.html">Início</a></li>
+            <li aria-current="page" class="breadcrumb-item active">Loja</li>
+          </ol>
+        </nav>
+      </section>
+      <section class="container text-center">
+        <h1 class="display-6 title-glow">Bem-vindo à nossa página de jogos</h1>
+        <p
+          class="mt-2 text-uppercase"
+          style="letter-spacing: 0.05rem; color: #e3e3ff"
+        >
+          Explore os melhores games arcade brasileiros e apoie os BR!
+        </p>
+      </section>
+      <section class="container my-4">
+        <div class="boxed-panel">
+          <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col">
+              <article class="card h-100">
+                <img
+                  alt="Capa de Alkimya, mostrando um alquimista cercado por luzes místicas em tons roxos"
+                  class="card-img-top"
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv9IWHe1AVrNObFRt3ZhdH6J9y5u4HE3hVqg&s"
+                />
+                <div class="card-body d-flex flex-column">
+                  <div class="mb-2">
+                    <span class="badge badge-pill">Aventura</span>
+                  </div>
+                  <h3 class="h5 fw-bold">Alkimya Memories of the Last Alchemist</h3>
+                  <p>Misture magia e alquimia para reescrever destinos</p>
+                  <div
+                    class="mt-auto d-flex justify-content-between align-items-center"
+                  >
+                    <span class="price">R$ 49,90</span>
+                    <button
+                      class="btn btn-buy"
+                      data-bs-target="#modal_alkimya"
+                      data-bs-toggle="modal"
+                    >
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100">
+                <img
+                  alt="Capa de Aritana e a Pena da Harpia com o herói empunhando uma arma espiritual na floresta."
+                  class="card-img-top"
+                  src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/314360/capsule_616x353_portuguese.jpg?t=1698107127"
+                />
+                <div class="card-body d-flex flex-column">
+                  <div class="mb-2">
+                    <span class="badge badge-pill">Plataforma</span>
+                  </div>
+                  <h3 class="h5 fw-bold">Aritana e a Pena da Harpia</h3>
+                  <p>Uma jornada mística inspirada nas raízes brasileiras</p>
+                  <div
+                    class="mt-auto d-flex justify-content-between align-items-center"
+                  >
+                    <span class="price">R$ 24,90</span>
+                    <button
+                      class="btn btn-buy"
+                      data-bs-target="#modal_aritana"
+                      data-bs-toggle="modal"
+                    >
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100">
+                <img
+                  alt="Capa de Blazing Chrome com soldados futuristas enfrentando robôs em um cenário pós-apocalíptico."
+                  class="card-img-top"
+                  src="https://fanatical.imgix.net/product/original/4e980171-7b57-403d-84e1-8fbc8caf45f9.jpeg?auto=compress,format&w=870&fit=crop&h=489"
+                />
+                <div class="card-body d-flex flex-column">
+                  <div class="mb-2">
+                    <span class="badge badge-pill">Ação</span>
+                  </div>
+                  <h3 class="h5 fw-bold">Blazing Chrome</h3>
+                  <p>Explosões retrô, ação sem limites.</p>
+                  <div
+                    class="mt-auto d-flex justify-content-between align-items-center"
+                  >
+                    <span class="price">R$ 59,90</span>
+                    <button
+                      class="btn btn-buy"
+                      data-bs-target="#modal_blazing"
+                      data-bs-toggle="modal"
+                    >
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100">
+                <img
+                  alt="Capa de Chroma Squad mostrando um grupo de heróis tokusatsu posando em trajes coloridos."
+                  class="card-img-top"
+                  src="https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000021093/7eb93f2803a6b051bdb3f184ffa766db3420ae8710e56956484dfdefdec1ee3c"
+                />
+                <div class="card-body d-flex flex-column">
+                  <div class="mb-2">
+                    <span class="badge badge-pill">Ação</span>
+                  </div>
+                  <h3 class="h5 fw-bold">Chroma Squad</h3>
+                  <p>Seja o herói da sua própria série tokusatsu</p>
+                  <div
+                    class="mt-auto d-flex justify-content-between align-items-center"
+                  >
+                    <span class="price">R$ 49,90</span>
+                    <button
+                      class="btn btn-buy"
+                      data-bs-target="#modal_game4"
+                      data-bs-toggle="modal"
+                    >
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100">
+                <img
+                  alt="Capa de Dodgeball Academia com personagens jogando queimada em estilo de anime."
+                  class="card-img-top"
+                  src="https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch/70010000040699/98cb32646b2517423fd853890cb03b7220d807bea5c717fd2fe5b828285a6e90"
+                />
+                <div class="card-body d-flex flex-column">
+                  <div class="mb-2">
+                    <span class="badge badge-pill">Aventura</span>
+                  </div>
+                  <h3 class="h5 fw-bold">Dodgeball Academia</h3>
+                  <p>Esporte, humor e poderes épicos no jogo da queimada!</p>
+                  <div
+                    class="mt-auto d-flex justify-content-between align-items-center"
+                  >
+                    <span class="price">R$ 29,90</span>
+                    <button
+                      class="btn btn-buy"
+                      data-bs-target="#modal_game5"
+                      data-bs-toggle="modal"
+                    >
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100">
+                <img
+                  alt="Capa de Fobia St. Dinfna Hotel mostrando um hotel sombrio e uma figura misteriosa no corredor."
+                  class="card-img-top"
+                  src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1298140/capsule_616x353.jpg?t=1725487910"
+                />
+                <div class="card-body d-flex flex-column">
+                  <div class="mb-2">
+                    <span class="badge badge-pill">Ação</span>
+                  </div>
+                  <h3 class="h5 fw-bold">Fobia St. Dinfna Hotel</h3>
+                  <p>Enfrente seus medos nos corredores da escuridão.</p>
+                  <div
+                    class="mt-auto d-flex justify-content-between align-items-center"
+                  >
+                    <span class="price">R$ 34,90</span>
+                    <button
+                      class="btn btn-buy"
+                      data-bs-target="#modal_game6"
+                      data-bs-toggle="modal"
+                    >
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100">
+                <img
+                  alt="Capa de Horizon Chase Turbo com carros esportivos coloridos em uma corrida ao pôr do sol."
+                  class="card-img-top"
+                  src="https://cdn2.unrealengine.com/egs-horizonchaseturbo-aquiris-g1a-00-1920x1080-c164ac12745f.jpg"
+                />
+                <div class="card-body d-flex flex-column">
+                  <div class="mb-2">
+                    <span class="badge badge-pill">Aventura</span>
+                  </div>
+                  <h3 class="h5 fw-bold">Horizon Chase Turbo</h3>
+                  <p>A nostalgia da corrida clássica na velocidade máxima</p>
+                  <div
+                    class="mt-auto d-flex justify-content-between align-items-center"
+                  >
+                    <span class="price">R$ 39,90</span>
+                    <button
+                      class="btn btn-buy"
+                      data-bs-target="#modal_game7"
+                      data-bs-toggle="modal"
+                    >
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100">
+                <img
+                  alt="Capa de Keen One Girl Army com a heroína empunhando uma espada em um labirinto futurista."
+                  class="card-img-top"
+                  src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/566490/capsule_616x353.jpg?t=1723656168"
+                />
+                <div class="card-body d-flex flex-column">
+                  <div class="mb-2">
+                    <span class="badge badge-pill">Ação</span>
+                  </div>
+                  <h3 class="h5 fw-bold">Batalha Espacial</h3>
+                  <p>Quebre enigmas, derrote inimigos, salve o mundo.</p>
+                  <div
+                    class="mt-auto d-flex justify-content-between align-items-center"
+                  >
+                    <span class="price">R$ 44,90</span>
+                    <button
+                      class="btn btn-buy"
+                      data-bs-target="#modal_game8"
+                      data-bs-toggle="modal"
+                    >
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100">
+                <img
+                  alt="Capa de Mônica e a Guarda dos Coelhos com os personagens da Turma da Mônica defendendo um castelo."
+                  class="card-img-top"
+                  src="https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000013431/ff02a45226d91aaabda1f765f7faa337e7d80af6e91b413754cd09094da9a731"
+                />
+                <div class="card-body d-flex flex-column">
+                  <div class="mb-2">
+                    <span class="badge badge-pill">Aventura</span>
+                  </div>
+                  <h3 class="h5 fw-bold">Mônica e a Guarda dos Coelhos</h3>
+                  <p>Diversão em equipe com a Turminha mais querida do Brasil.</p>
+                  <div
+                    class="mt-auto d-flex justify-content-between align-items-center"
+                  >
+                    <span class="price">R$ 49,90</span>
+                    <button
+                      class="btn btn-buy"
+                      data-bs-target="#modal_game9"
+                      data-bs-toggle="modal"
+                    >
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100">
+                <img
+                  alt="Capa de No Heroes Here com personagens animados defendendo uma fortaleza em pixel art."
+                  class="card-img-top"
+                  src="https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000009826/e8e6a4ece4b1420336302aa89220521dbfa69c1dc6770e159a5bb5578d646530"
+                />
+                <div class="card-body d-flex flex-column">
+                  <div class="mb-2">
+                    <span class="badge badge-pill">Ação</span>
+                  </div>
+                  <h3 class="h5 fw-bold">No Heroes Here</h3>
+                  <p>Sem heróis, só cooperação — defenda o castelo!</p>
+                  <div
+                    class="mt-auto d-flex justify-content-between align-items-center"
+                  >
+                    <span class="price">R$ 29,90</span>
+                    <button
+                      class="btn btn-buy"
+                      data-bs-target="#modal_game10"
+                      data-bs-toggle="modal"
+                    >
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100">
+                <img
+                  alt="Capa de Out of Space com astronautas limpando uma nave espacial colorida."
+                  class="card-img-top"
+                  src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400080/header.jpg"
+                />
+                <div class="card-body d-flex flex-column">
+                  <div class="mb-2">
+                    <span class="badge badge-pill">Aventura</span>
+                  </div>
+                  <h3 class="h5 fw-bold">Out of Space</h3>
+                  <p>Sobreviva, limpe e coopere… no espaço!</p>
+                  <div
+                    class="mt-auto d-flex justify-content-between align-items-center"
+                  >
+                    <span class="price">R$ 34,90</span>
+                    <button
+                      class="btn btn-buy"
+                      data-bs-target="#modal_game11"
+                      data-bs-toggle="modal"
+                    >
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+            <div class="col">
+              <article class="card h-100">
+                <img
+                  alt="Capa de Unsighted com uma guerreira ciborgue empunhando uma espada sob o céu noturno."
+                  class="card-img-top"
+                  src="https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/store/software/switch/70010000040588/56c5dc511d3529bf5e8bdea15cca3e88c79bcc16e6843d39f3a863bacc412b82"
+                />
+                <div class="card-body d-flex flex-column">
+                  <div class="mb-2">
+                    <span class="badge badge-pill">Ação</span>
+                  </div>
+                  <h3 class="h5 fw-bold">Unsighted</h3>
+                  <p>Sobreviva, limpe e coopere… no espaço!</p>
+                  <div
+                    class="mt-auto d-flex justify-content-between align-items-center"
+                  >
+                    <span class="price">R$ 39,90</span>
+                    <button
+                      class="btn btn-buy"
+                      data-bs-target="#modal_game12"
+                      data-bs-toggle="modal"
+                    >
+                      Comprar
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div
+      aria-hidden="true"
+      aria-labelledby="modal_alkimya_label"
+      class="modal fade"
+      id="modal_alkimya"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal_alkimya_label">
+              Alkimya Memories of the Last Alchemist — Detalhes
+            </h2>
+            <button
+              aria-label="Fechar"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Descrição detalhada do jogo Alkimya Memories of the Last Alchemist
+              e seus recursos.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-primary" href="#">Adicionar ao carrinho</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-hidden="true"
+      aria-labelledby="modal_aritana_label"
+      class="modal fade"
+      id="modal_aritana"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal_aritana_label">
+              Aritana e a Pena da Harpia — Detalhes
+            </h2>
+            <button
+              aria-label="Fechar"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>
+              Descrição detalhada do jogo Aritana e a Pena da Harpia e seus
+              recursos.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-primary" href="#">Adicionar ao carrinho</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-hidden="true"
+      aria-labelledby="modal_blazing_label"
+      class="modal fade"
+      id="modal_blazing"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal_blazing_label">
+              Blazing Chrome — Detalhes
+            </h2>
+            <button
+              aria-label="Fechar"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Descrição detalhada do jogo Blazing Chrome e seus recursos.</p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-primary" href="#">Adicionar ao carrinho</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="py-3 text-center">
+      <div class="container small">
+        © 2025 IARA GAMES — Todos os direitos reservados.
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <div
+      aria-hidden="true"
+      aria-labelledby="modal_alkimya_label"
+      class="modal fade"
+      id="modal_game4"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal_alkimya_label">Jogo 4</h2>
+            <button
+              aria-label="Fechar"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Detalhes do Jogo 4.</p>
+            <p>Preço: R$ 49,90</p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-primary" href="#">Adicionar ao carrinho</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-hidden="true"
+      aria-labelledby="modal_alkimya_label"
+      class="modal fade"
+      id="modal_game5"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal_alkimya_label">Jogo 5</h2>
+            <button
+              aria-label="Fechar"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Detalhes do Jogo 5.</p>
+            <p>Preço: R$ 29,90</p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-primary" href="#">Adicionar ao carrinho</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-hidden="true"
+      aria-labelledby="modal_alkimya_label"
+      class="modal fade"
+      id="modal_game6"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal_alkimya_label">Jogo 6</h2>
+            <button
+              aria-label="Fechar"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Detalhes do Jogo 6.</p>
+            <p>Preço: R$ 34,90</p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-primary" href="#">Adicionar ao carrinho</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-hidden="true"
+      aria-labelledby="modal_alkimya_label"
+      class="modal fade"
+      id="modal_game7"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal_alkimya_label">Jogo 7</h2>
+            <button
+              aria-label="Fechar"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Detalhes do Jogo 7.</p>
+            <p>Preço: R$ 39,90</p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-primary" href="#">Adicionar ao carrinho</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-hidden="true"
+      aria-labelledby="modal_alkimya_label"
+      class="modal fade"
+      id="modal_game8"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal_alkimya_label">Jogo 8</h2>
+            <button
+              aria-label="Fechar"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Detalhes do Jogo 8.</p>
+            <p>Preço: R$ 44,90</p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-primary" href="#">Adicionar ao carrinho</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-hidden="true"
+      aria-labelledby="modal_alkimya_label"
+      class="modal fade"
+      id="modal_game9"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal_alkimya_label">Jogo 9</h2>
+            <button
+              aria-label="Fechar"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Detalhes do Jogo 9.</p>
+            <p>Preço: R$ 49,90</p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-primary" href="#">Adicionar ao carrinho</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-hidden="true"
+      aria-labelledby="modal_alkimya_label"
+      class="modal fade"
+      id="modal_game10"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal_alkimya_label">Jogo 10</h2>
+            <button
+              aria-label="Fechar"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Detalhes do Jogo 10.</p>
+            <p>Preço: R$ 29,90</p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-primary" href="#">Adicionar ao carrinho</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-hidden="true"
+      aria-labelledby="modal_alkimya_label"
+      class="modal fade"
+      id="modal_game11"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal_alkimya_label">Jogo 11</h2>
+            <button
+              aria-label="Fechar"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Detalhes do Jogo 11.</p>
+            <p>Preço: R$ 34,90</p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-primary" href="#">Adicionar ao carrinho</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-hidden="true"
+      aria-labelledby="modal_alkimya_label"
+      class="modal fade"
+      id="modal_game12"
+      tabindex="-1"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal_alkimya_label">Jogo 12</h2>
+            <button
+              aria-label="Fechar"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              type="button"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <p>Detalhes do Jogo 12.</p>
+            <p>Preço: R$ 39,90</p>
+          </div>
+          <div class="modal-footer">
+            <a class="btn btn-primary" href="#">Adicionar ao carrinho</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
