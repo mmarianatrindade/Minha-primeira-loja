@@ -4,156 +4,1522 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0B1026">
-  <title>IARA GAMES — Início</title>
+  <meta name="theme-color" content="#08111f">
+
+  <title>IARA GAMES - In&iacute;cio</title>
+
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Audiowide&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Audiowide&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="css/custom.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --page-bg: #08111f;
+      --page-bg-2: #0f1528;
+      --surface: #111a2f;
+      --surface-2: #16233d;
+      --surface-3: #1d2a47;
+      --line: rgba(180, 204, 255, 0.16);
+      --line-strong: rgba(24, 214, 211, 0.34);
+      --text: #f5f8ff;
+      --muted: #aab8cf;
+      --cyan: #18d6d3;
+      --magenta: #f044b5;
+      --amber: #ffc857;
+      --green: #34d399;
+      --blue: #6f8cff;
+      --danger: #ff5d7d;
+      --shadow: 0 18px 45px rgba(1, 6, 18, 0.45);
+      --sidebar-width: 260px;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(rgba(24, 214, 211, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240, 68, 181, 0.03) 1px, transparent 1px),
+        linear-gradient(180deg, #121632 0%, var(--page-bg) 48%, #07131a 100%);
+      background-size: 36px 36px, 36px 36px, auto;
+      color: var(--text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 12px;
+      z-index: 1000;
+      border-radius: var(--radius);
+      background: var(--cyan);
+      color: #001316;
+      padding: 10px 14px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+    }
+
+    .app {
+      min-height: 100vh;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: rgba(8, 17, 31, 0.88);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: grid;
+      grid-template-columns: auto minmax(260px, 620px) auto;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 22px;
+    }
+
+    .brand {
+      min-width: 230px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(24, 214, 211, 0.26);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.04);
+      object-fit: contain;
+      padding: 3px;
+      filter: drop-shadow(0 0 12px rgba(24, 214, 211, 0.35));
+    }
+
+    .brand-title {
+      display: block;
+      font-family: "Audiowide", "Orbitron", system-ui, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .brand-subtitle {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .search-form {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.055);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.025);
+      color: var(--muted);
+      padding: 0 14px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-form:focus-within {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(24, 214, 211, 0.14);
+    }
+
+    .search-form input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 0 0 0 10px;
+    }
+
+    .search-form input::placeholder {
+      color: #8fa0ba;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .quick-filters {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chip-button,
+    .login-link,
+    .language-select,
+    .icon-btn {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.055);
+      color: var(--text);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .chip-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .chip-button:hover,
+    .chip-button.is-active,
+    .login-link:hover,
+    .language-select:hover,
+    .icon-btn:hover {
+      border-color: var(--line-strong);
+      background: rgba(24, 214, 211, 0.13);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .chip-button.is-active {
+      color: #061317;
+      background: linear-gradient(135deg, var(--cyan), #8cf4d5);
+      border-color: transparent;
+    }
+
+    .login-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 13px;
+      font-weight: 900;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .language-select {
+      appearance: none;
+      min-width: 92px;
+      padding: 0 12px;
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .language-select option {
+      color: #111827;
+      background: #ffffff;
+    }
+
+    .icon-btn {
+      display: none;
+      width: 42px;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      font-size: 1.18rem;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      min-height: calc(100vh - 73px);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 73px;
+      height: calc(100vh - 73px);
+      overflow-y: auto;
+      border-right: 1px solid var(--line);
+      background: rgba(7, 13, 25, 0.74);
+      padding: 18px 14px 22px;
+    }
+
+    .sidebar-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 0 6px;
+    }
+
+    .sidebar-heading strong {
+      color: var(--text);
+      font-size: 0.83rem;
+      text-transform: uppercase;
+    }
+
+    .sidebar-close {
+      display: none;
+    }
+
+    .nav-group {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .nav-eyebrow {
+      margin: 18px 6px 8px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .side-link,
+    .side-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      background: transparent;
+      color: #dce6fa;
+      padding: 0 10px;
+      text-align: left;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 800;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .side-link i,
+    .side-button i {
+      width: 20px;
+      color: var(--cyan);
+      text-align: center;
+    }
+
+    .side-link:hover,
+    .side-button:hover,
+    .side-button.is-active,
+    .side-link.is-active {
+      border-color: rgba(24, 214, 211, 0.28);
+      background: rgba(24, 214, 211, 0.1);
+      color: var(--text);
+    }
+
+    .side-button.is-active {
+      box-shadow: inset 3px 0 0 var(--cyan);
+    }
+
+    .sidebar-footer {
+      margin-top: 20px;
+      border-top: 1px solid var(--line);
+      padding: 16px 6px 0;
+    }
+
+    .support-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 42px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--magenta), #8b5cf6 58%, var(--cyan));
+      color: #ffffff;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(240, 68, 181, 0.24);
+    }
+
+    .content {
+      min-width: 0;
+      padding: 24px;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 350px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8, 17, 31, 0.96) 0%, rgba(8, 17, 31, 0.72) 38%, rgba(8, 17, 31, 0.08) 100%),
+        linear-gradient(180deg, transparent 55%, rgba(8, 17, 31, 0.56) 100%);
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      padding: 38px;
+    }
+
+    .overline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: var(--amber);
+      font-size: 0.78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      color: var(--text);
+      font-family: "Audiowide", "Orbitron", system-ui, sans-serif;
+      font-size: 2.55rem;
+      line-height: 1.08;
+      text-shadow: 0 0 22px rgba(24, 214, 211, 0.22);
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0;
+      color: #d7e3f8;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .primary-action,
+    .secondary-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      border-radius: var(--radius);
+      padding: 0 14px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .primary-action {
+      border: 0;
+      background: var(--cyan);
+      color: #061317;
+    }
+
+    .secondary-action {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 30px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.055);
+      padding: 14px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.25rem;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      color: var(--text);
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .section-header p,
+    .result-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 180px;
+      gap: 14px;
+    }
+
+    .featured-card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .featured-card:first-child {
+      grid-row: span 2;
+    }
+
+    .featured-card img,
+    .game-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.26s ease;
+    }
+
+    .featured-card:hover img,
+    .game-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .featured-card::after,
+    .game-card::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 70%;
+      background: linear-gradient(180deg, transparent 0%, rgba(2, 8, 20, 0.9) 84%);
+      pointer-events: none;
+    }
+
+    .featured-info {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 13px;
+      z-index: 1;
+      display: grid;
+      gap: 5px;
+    }
+
+    .featured-info strong {
+      overflow: hidden;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 900;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .featured-info span {
+      color: #cbd7ee;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      max-width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius);
+      background: rgba(8, 17, 31, 0.8);
+      color: var(--text);
+      padding: 5px 8px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .badge.hot {
+      background: rgba(255, 93, 125, 0.88);
+    }
+
+    .badge.new {
+      background: rgba(24, 214, 211, 0.88);
+      color: #041317;
+    }
+
+    .badge.original {
+      background: rgba(255, 200, 87, 0.9);
+      color: #16100a;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .game-card {
+      position: relative;
+      min-width: 0;
+      min-height: 245px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .game-card:hover {
+      border-color: rgba(24, 214, 211, 0.34);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.28);
+      transform: translateY(-3px);
+    }
+
+    .game-card img {
+      height: 156px;
+    }
+
+    .game-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 8px;
+      margin-top: -42px;
+      padding: 0 14px 14px;
+    }
+
+    .game-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .game-card h3 {
+      min-width: 0;
+      margin: 0;
+      overflow: hidden;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 900;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .score {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--amber);
+      font-size: 0.82rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .game-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      color: #d7e3f8;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--cyan);
+    }
+
+    .game-card p {
+      display: -webkit-box;
+      min-height: 38px;
+      margin: 0;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    .empty-state {
+      border: 1px dashed rgba(24, 214, 211, 0.38);
+      border-radius: var(--radius);
+      background: rgba(24, 214, 211, 0.06);
+      padding: 28px;
+      text-align: center;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      font-weight: 900;
+    }
+
+    .empty-state p {
+      margin: 0 auto 16px;
+      max-width: 520px;
+      color: var(--muted);
+    }
+
+    .about-band {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 18px;
+      margin-top: 34px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+
+    .about-band h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    .about-band p {
+      max-width: 820px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .about-logo {
+      width: 84px;
+      height: 84px;
+      opacity: 0.75;
+      object-fit: contain;
+      filter: drop-shadow(0 0 18px rgba(240, 68, 181, 0.26));
+    }
+
+    .footer {
+      margin-top: 36px;
+      border-top: 1px solid var(--line);
+      padding: 22px 0 6px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      text-align: center;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+    }
+
+    @media (max-width: 1180px) {
+      .header-inner {
+        grid-template-columns: auto minmax(220px, 1fr);
+      }
+
+      .header-actions {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+      }
+
+      .catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .icon-btn {
+        display: inline-flex;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .brand-subtitle {
+        display: none;
+      }
+
+      .page-grid {
+        display: block;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 80;
+        width: min(86vw, 320px);
+        height: 100vh;
+        transform: translateX(-105%);
+        transition: transform 0.22s ease;
+        box-shadow: 18px 0 40px rgba(0, 0, 0, 0.38);
+      }
+
+      .sidebar.is-open {
+        transform: translateX(0);
+      }
+
+      .sidebar-close {
+        display: inline-flex;
+      }
+
+      .sidebar-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 70;
+        border: 0;
+        background: rgba(2, 8, 20, 0.62);
+      }
+
+      .sidebar-backdrop.is-visible {
+        display: block;
+      }
+
+      .content {
+        padding: 18px;
+      }
+
+      .featured-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .featured-card:first-child {
+        grid-row: span 1;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .header-inner {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 10px 14px;
+      }
+
+      .brand {
+        grid-column: 1 / 3;
+      }
+
+      .search-form {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+
+      .header-actions {
+        grid-column: 3;
+        grid-row: 1;
+        justify-content: flex-end;
+        order: 2;
+      }
+
+      .quick-filters {
+        display: none;
+      }
+
+      .language-select {
+        display: none;
+      }
+
+      .login-link span {
+        display: none;
+      }
+
+      .content {
+        padding: 14px;
+      }
+
+      .hero {
+        min-height: 390px;
+      }
+
+      .hero::after {
+        background: linear-gradient(180deg, rgba(8, 17, 31, 0.2), rgba(8, 17, 31, 0.96) 58%, rgba(8, 17, 31, 0.98));
+      }
+
+      .hero-copy {
+        display: flex;
+        min-height: 390px;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 22px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .featured-grid,
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .featured-grid {
+        grid-auto-rows: 210px;
+      }
+
+      .about-band {
+        grid-template-columns: 1fr;
+      }
+
+      .about-logo {
+        display: none;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .brand-title {
+        font-size: 0.92rem;
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+      }
+
+      .hero-actions {
+        display: grid;
+      }
+
+      .primary-action,
+      .secondary-action {
+        width: 100%;
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <a class="skip-link" href="#conteudo">Pular para conte&uacute;do</a>
+  <div id="root"></div>
 
-<header>
-  <nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container align-items-center">
-      <a class="navbar-brand brand d-flex align-items-center" href="index.html">
-        <img src="img/logo.png" alt="Logo da IARA GAMES">
-      </a>
-      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Alternar navegação">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-center center-nav" id="navMain">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page">Início</a></li>
-          <li class="nav-item"><a class="nav-link" href="pages/loja.html">Loja</a></li>
-          <li class="nav-item"><a class="nav-link" href="pages/suporte.html">Suporte</a></li>
-          <li class="nav-item"><a class="nav-link" href="pages/sobre.html">Sobre</a></li>
-        </ul>
-      </div>
-      <div class="right-actions d-none d-lg-flex gap-2 ms-3">
-        <a class="btn btn-pill" href="pages/login.html">Login</a>
-        <a class="btn btn-pill" href="pages/login.html">Criar conta</a>
-      </div>
-    </div>
-  </nav>
-</header>
+  <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script>
+    const { useMemo, useState } = React;
+    const h = React.createElement;
 
-<main id="conteudo" class="pb-5">
-  <section class="container text-center mt-5">
-    <h1 class="display-5 title-glow">Bem-vindo à IARA GAMES!</h1>
-    <p class="mt-3 text-uppercase" style="letter-spacing:.05rem;color:#e3e3ff;">
-      Explore os melhores games arcade brasileiros do momento. Embarque nessa aventura!
-    </p>
-  </section>
-  <section class="container my-5">
-    <div class="boxed-panel">
-      <h2 class="h4 text-center title-glow mb-4">CONHEÇA NOSSOS JOGOS</h2>
-      <div class="row row-cols-1 row-cols-md-3 g-4">
-        <div class="col">
-          <article class="card h-100">
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv9IWHe1AVrNObFRt3ZhdH6J9y5u4HE3hVqg&s" class="card-img-top" alt="Capa do jogo Alkimya com cenário de fantasia">
-            <div class="card-body d-flex flex-column">
-              <div class="mb-2"><span class="badge badge-pill">Aventura</span></div>
-              <h3 class="h5 fw-bold">Alkimya Memories of the Last Alchemist</h3>
-              <p>Misture magia e alquimia para reescrever destinos</p>
-              <div class="mt-auto d-flex justify-content-between align-items-center">
-                <span class="price">R$ 49,90</span>
-                <a class="btn btn-buy" href="pages/loja.html" data-bs-toggle="modal" data-bs-target="#detalhesAlkimya">Comprar</a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="col">
-          <article class="card h-100">
-            <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/314360/capsule_616x353_portuguese.jpg?t=1698107127" class="card-img-top" alt="Capa do jogo Aritana com personagem principal">
-            <div class="card-body d-flex flex-column">
-              <div class="mb-2"><span class="badge badge-pill">Plataforma</span></div>
-              <h3 class="h5 fw-bold">Aritana e a Pena da Harpia</h3>
-              <p>Uma jornada mística inspirada nas raízes brasileiras</p>
-              <div class="mt-auto d-flex justify-content-between align-items-center">
-                <span class="price">R$ 24,90</span>
-                <a class="btn btn-buy" href="pages/loja.html" data-bs-toggle="modal" data-bs-target="#detalhesAritana">Comprar</a>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="col">
-          <article class="card h-100">
-            <img src="https://fanatical.imgix.net/product/original/4e980171-7b57-403d-84e1-8fbc8caf45f9.jpeg?auto=compress,format&w=870&fit=crop&h=489" class="card-img-top" alt="Capa do jogo Blazing Chrome com ação retrô">
-            <div class="card-body d-flex flex-column">
-              <div class="mb-2"><span class="badge badge-pill">Ação</span></div>
-              <h3 class="h5 fw-bold">Blazing Chrome</h3>
-              <p>Explosões retrô, ação sem limites</p>
-              <div class="mt-auto d-flex justify-content-between align-items-center">
-                <span class="price">R$ 59,90</span>
-                <a class="btn btn-buy" href="pages/loja.html" data-bs-toggle="modal" data-bs-target="#detalhesBlazing">Comprar</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
+    const categories = [
+      { label: "Todos", icon: "grid-3x3-gap-fill" },
+      { label: "A\u00e7\u00e3o", icon: "lightning-charge-fill" },
+      { label: "Aventura", icon: "compass-fill" },
+      { label: "Corrida", icon: "speedometer2" },
+      { label: "Luta", icon: "controller" },
+      { label: "Puzzle", icon: "puzzle-fill" },
+      { label: "RPG", icon: "stars" },
+      { label: "Cooperativo", icon: "people-fill" }
+    ];
 
-<!-- Modais de detalhes (Bootstrap) -->
-<div class="modal fade" id="detalhesAlkimya" tabindex="-1" aria-labelledby="detalhesAlkimyaLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content bg-body">
-      <div class="modal-header">
-        <h2 class="modal-title fs-5" id="detalhesAlkimyaLabel">Alkimya — Detalhes</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-      </div>
-      <div class="modal-body">
-        <p>Gerencie recursos e crie poções únicas para avançar na história.</p>
-      </div>
-      <div class="modal-footer">
-        <a class="btn btn-primary" href="pages/loja.html">Ir para a loja</a>
-      </div>
-    </div>
-  </div>
-</div>
+    const quickFilters = [
+      { label: "Todos", value: "Todos", icon: "grid-fill" },
+      { label: "Novos", value: "Novos", icon: "stars" },
+      { label: "Populares", value: "Populares", icon: "fire" }
+    ];
 
-<div class="modal fade" id="detalhesAritana" tabindex="-1" aria-labelledby="detalhesAritanaLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content bg-body">
-      <div class="modal-header">
-        <h2 class="modal-title fs-5" id="detalhesAritanaLabel">Aritana — Detalhes</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-      </div>
-      <div class="modal-body">
-        <p>Explore florestas, desvie de armadilhas e descubra segredos.</p>
-      </div>
-      <div class="modal-footer">
-        <a class="btn btn-primary" href="pages/loja.html">Ir para a loja</a>
-      </div>
-    </div>
-  </div>
-</div>
+    const games = [
+      {
+        title: "Horizon Chase Turbo",
+        category: "Corrida",
+        studio: "Aquiris",
+        badge: "Populares",
+        badgeTone: "hot",
+        score: "4.9",
+        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/389140/header.jpg",
+        description: "Corridas arcade velozes, coloridas e inspiradas nos cl\u00e1ssicos dos anos 90.",
+        tags: ["Populares", "Arcade"],
+        featured: true
+      },
+      {
+        title: "Blazing Chrome",
+        category: "A\u00e7\u00e3o",
+        studio: "JoyMasher",
+        badge: "Destaque",
+        badgeTone: "original",
+        score: "4.8",
+        image: "https://fanatical.imgix.net/product/original/4e980171-7b57-403d-84e1-8fbc8caf45f9.jpeg",
+        description: "Run and gun brasileiro com energia retr\u00f4, chefes gigantes e cooperativo.",
+        tags: ["Populares", "Cooperativo", "Arcade"],
+        featured: true
+      },
+      {
+        title: "99Vidas",
+        category: "Luta",
+        studio: "QUByte",
+        badge: "Co-op",
+        badgeTone: "",
+        score: "4.7",
+        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/557180/header.jpg",
+        description: "Beat 'em up inspirado nos fliperamas, com humor e pancadaria local.",
+        tags: ["Cooperativo", "Populares"],
+        featured: true
+      },
+      {
+        title: "Pocket Bravery",
+        category: "Luta",
+        studio: "Statera",
+        badge: "Novos",
+        badgeTone: "new",
+        score: "4.6",
+        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1555150/header.jpg",
+        description: "Jogo de luta com pixel art refinada, combos r\u00e1pidos e elenco brasileiro.",
+        tags: ["Novos", "Arcade"],
+        featured: true
+      },
+      {
+        title: "Aritana",
+        category: "Aventura",
+        studio: "Duaik",
+        badge: "Folclore",
+        badgeTone: "original",
+        score: "4.5",
+        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/314360/capsule_616x353_portuguese.jpg",
+        description: "Plataforma de aventura inspirado por mitos ind\u00edgenas e desafios de ritmo.",
+        tags: ["Aventura"],
+        featured: true
+      },
+      {
+        title: "Dandara",
+        category: "Aventura",
+        studio: "Long Hat House",
+        badge: "Indie",
+        badgeTone: "",
+        score: "4.8",
+        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/612390/header.jpg",
+        description: "Metroidvania sem gravidade tradicional, com movimento \u00fanico e muita identidade.",
+        tags: ["Populares", "Aventura"]
+      },
+      {
+        title: "Keen: One Girl Army",
+        category: "Puzzle",
+        studio: "Cat Nigiri",
+        badge: "Novos",
+        badgeTone: "new",
+        score: "4.4",
+        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/566490/header.jpg",
+        description: "Puzzle t\u00e1tico com deslocamento em grade, humor leve e combate preciso.",
+        tags: ["Novos", "Puzzle"]
+      },
+      {
+        title: "Unsighted",
+        category: "RPG",
+        studio: "Studio Pixel Punk",
+        badge: "Top",
+        badgeTone: "hot",
+        score: "4.9",
+        image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1062110/header.jpg",
+        description: "A\u00e7\u00e3o, explora\u00e7\u00e3o e escolhas urgentes em um mundo de androides.",
+        tags: ["Populares", "RPG"]
+      }
+    ];
 
-<div class="modal fade" id="detalhesBlazing" tabindex="-1" aria-labelledby="detalhesBlazingLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content bg-body">
-      <div class="modal-header">
-        <h2 class="modal-title fs-5" id="detalhesBlazingLabel">Blazing Chrome — Detalhes</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-      </div>
-      <div class="modal-body">
-        <p>Ação intensa contra máquinas dominantes — coop local e armas poderosas.</p>
-      </div>
-      <div class="modal-footer">
-        <a class="btn btn-primary" href="pages/loja.html">Ir para a loja</a>
-      </div>
-    </div>
-  </div>
-</div>
+    const stats = [
+      ["8+", "jogos em curadoria"],
+      ["6", "g\u00eaneros arcade"],
+      ["100%", "foco em produ\u00e7\u00f5es BR"],
+      ["2026", "portal em evolu\u00e7\u00e3o"]
+    ];
 
+    function normalizeText(value) {
+      return value
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+    }
 
-<footer class="py-3 text-center">
-  <div class="container small">© 2025 IARA GAMES — Todos os direitos reservados.</div>
-</footer>
+    function cx() {
+      return Array.from(arguments).filter(Boolean).join(" ");
+    }
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    function Icon({ name }) {
+      return h("i", { className: "bi bi-" + name, "aria-hidden": "true" });
+    }
+
+    function Header({ query, setQuery, quickFilter, setQuickFilter, language, setLanguage, openMenu }) {
+      return h(
+        "header",
+        { className: "app-header" },
+        h(
+          "div",
+          { className: "header-inner" },
+          h(
+            "a",
+            { className: "brand", href: "index.html", "aria-label": "IARA Games - P\u00e1gina inicial" },
+            h("img", { className: "brand-mark", src: "img/logo.png", alt: "" }),
+            h(
+              "span",
+              null,
+              h("span", { className: "brand-title" }, "IARA GAMES"),
+              h("span", { className: "brand-subtitle" }, "Arcade brasileiro")
+            )
+          ),
+          h(
+            "form",
+            {
+              className: "search-form",
+              role: "search",
+              onSubmit: function (event) {
+                event.preventDefault();
+              }
+            },
+            h(Icon, { name: "search" }),
+            h("input", {
+              value: query,
+              onChange: function (event) {
+                setQuery(event.target.value);
+              },
+              type: "search",
+              placeholder: "Buscar jogos, est\u00fadio ou g\u00eanero...",
+              "aria-label": "Buscar jogos brasileiros"
+            })
+          ),
+          h(
+            "div",
+            { className: "header-actions" },
+            h(
+              "button",
+              {
+                className: "icon-btn",
+                type: "button",
+                title: "Abrir menu",
+                "aria-label": "Abrir menu",
+                onClick: openMenu
+              },
+              h(Icon, { name: "list" })
+            ),
+            h(
+              "div",
+              { className: "quick-filters", "aria-label": "Filtros r\u00e1pidos" },
+              quickFilters.map(function (filter) {
+                return h(
+                  "button",
+                  {
+                    key: filter.value,
+                    className: cx("chip-button", quickFilter === filter.value && "is-active"),
+                    type: "button",
+                    onClick: function () {
+                      setQuickFilter(filter.value);
+                    }
+                  },
+                  h(Icon, { name: filter.icon }),
+                  h("span", null, filter.label)
+                );
+              })
+            ),
+            h(
+              "select",
+              {
+                className: "language-select",
+                value: language,
+                "aria-label": "Selecionar idioma",
+                onChange: function (event) {
+                  setLanguage(event.target.value);
+                }
+              },
+              h("option", { value: "pt-BR" }, "PT-BR"),
+              h("option", { value: "en" }, "EN"),
+              h("option", { value: "es" }, "ES")
+            ),
+            h(
+              "a",
+              { className: "login-link", href: "pages/login.html" },
+              h(Icon, { name: "box-arrow-in-right" }),
+              h("span", null, "Entrar")
+            )
+          )
+        )
+      );
+    }
+
+    function Sidebar({ activeCategory, setActiveCategory, closeMenu, isOpen }) {
+      return h(
+        React.Fragment,
+        null,
+        h("button", {
+          className: cx("sidebar-backdrop", isOpen && "is-visible"),
+          type: "button",
+          "aria-label": "Fechar menu",
+          onClick: closeMenu
+        }),
+        h(
+          "aside",
+          { className: cx("sidebar", isOpen && "is-open"), "aria-label": "Navega\u00e7\u00e3o lateral" },
+          h(
+            "div",
+            { className: "sidebar-heading" },
+            h("strong", null, "Navega\u00e7\u00e3o"),
+            h(
+              "button",
+              {
+                className: "icon-btn sidebar-close",
+                type: "button",
+                title: "Fechar menu",
+                "aria-label": "Fechar menu",
+                onClick: closeMenu
+              },
+              h(Icon, { name: "x-lg" })
+            )
+          ),
+          h(
+            "nav",
+            { className: "nav-group", "aria-label": "Menu principal" },
+            h("a", { className: "side-link is-active", href: "index.html" }, h(Icon, { name: "house-fill" }), h("span", null, "In\u00edcio")),
+            h("a", { className: "side-link", href: "pages/loja.html" }, h(Icon, { name: "controller" }), h("span", null, "Loja")),
+            h("a", { className: "side-link", href: "pages/sobre.html" }, h(Icon, { name: "info-circle-fill" }), h("span", null, "Sobre")),
+            h("a", { className: "side-link", href: "pages/suporte.html" }, h(Icon, { name: "life-preserver" }), h("span", null, "Suporte"))
+          ),
+          h("p", { className: "nav-eyebrow" }, "Categorias"),
+          h(
+            "nav",
+            { className: "nav-group", "aria-label": "Categorias" },
+            categories.map(function (category) {
+              return h(
+                "button",
+                {
+                  key: category.label,
+                  className: cx("side-button", activeCategory === category.label && "is-active"),
+                  type: "button",
+                  onClick: function () {
+                    setActiveCategory(category.label);
+                    closeMenu();
+                  }
+                },
+                h(Icon, { name: category.icon }),
+                h("span", null, category.label)
+              );
+            })
+          ),
+          h("p", { className: "nav-eyebrow" }, "Comunidade"),
+          h(
+            "nav",
+            { className: "nav-group", "aria-label": "Comunidade" },
+            h("a", { className: "side-link", href: "#" }, h(Icon, { name: "discord" }), h("span", null, "Discord")),
+            h("a", { className: "side-link", href: "#" }, h(Icon, { name: "trophy-fill" }), h("span", null, "Rankings"))
+          ),
+          h(
+            "div",
+            { className: "sidebar-footer" },
+            h("a", { className: "support-link", href: "pages/suporte.html" }, h(Icon, { name: "envelope-fill" }), h("span", null, "Central de suporte"))
+          )
+        )
+      );
+    }
+
+    function Hero({ resetFilters }) {
+      return h(
+        "section",
+        { className: "hero", "aria-label": "Apresenta\u00e7\u00e3o da IARA Games" },
+        h("img", { src: "img/capa da aba inicial.png", alt: "Mural com jogos brasileiros em estilo arcade" }),
+        h(
+          "div",
+          { className: "hero-copy" },
+          h("span", { className: "overline" }, h(Icon, { name: "joystick" }), "O lar do fliperama nacional"),
+          h("h1", null, "IARA GAMES"),
+          h(
+            "p",
+            null,
+            "Do cl\u00e1ssico ao neo-arcade: uma vitrine para descobrir, filtrar e celebrar jogos brasileiros com identidade pr\u00f3pria."
+          ),
+          h(
+            "div",
+            { className: "hero-actions" },
+            h("button", { className: "primary-action", type: "button", onClick: resetFilters }, h(Icon, { name: "stars" }), "Ver destaques"),
+            h("a", { className: "secondary-action", href: "pages/sobre.html" }, h(Icon, { name: "arrow-up-right" }), "Conhecer projeto")
+          )
+        )
+      );
+    }
+
+    function StatsRow() {
+      return h(
+        "section",
+        { className: "stats-row", "aria-label": "Resumo do portal" },
+        stats.map(function (stat) {
+          return h(
+            "div",
+            { className: "stat", key: stat[1] },
+            h("strong", null, stat[0]),
+            h("span", null, stat[1])
+          );
+        })
+      );
+    }
+
+    function Badge({ label, tone }) {
+      return h("span", { className: cx("badge", tone) }, label);
+    }
+
+    function imageFallback(event) {
+      event.currentTarget.src = "img/capa da aba inicial.png";
+    }
+
+    function FeaturedCard({ game }) {
+      return h(
+        "a",
+        { className: "featured-card", href: "#catalogo" },
+        h("img", { src: game.image, alt: game.title, loading: "lazy", onError: imageFallback }),
+        h(
+          "div",
+          { className: "featured-info" },
+          h(Badge, { label: game.badge, tone: game.badgeTone }),
+          h("strong", null, game.title),
+          h("span", null, game.category + " - " + game.studio)
+        )
+      );
+    }
+
+    function GameCard({ game }) {
+      return h(
+        "a",
+        { className: "game-card", href: "#", "aria-label": game.title + ", " + game.category },
+        h("img", { src: game.image, alt: game.title, loading: "lazy", onError: imageFallback }),
+        h(
+          "div",
+          { className: "game-content" },
+          h(Badge, { label: game.badge, tone: game.badgeTone }),
+          h(
+            "div",
+            { className: "game-title-row" },
+            h("h3", null, game.title),
+            h("span", { className: "score" }, h(Icon, { name: "star-fill" }), game.score)
+          ),
+          h(
+            "div",
+            { className: "game-meta" },
+            h("span", null, game.category),
+            h("span", { className: "dot", "aria-hidden": "true" }),
+            h("span", null, game.studio)
+          ),
+          h("p", null, game.description)
+        )
+      );
+    }
+
+    function FeaturedSection() {
+      const featuredGames = games.filter(function (game) {
+        return game.featured;
+      });
+
+      return h(
+        "section",
+        { className: "section", "aria-labelledby": "destaques-title" },
+        h(
+          "div",
+          { className: "section-header" },
+          h("div", null, h("h2", { id: "destaques-title" }, "Destaques da Iara"), h("p", null, "Jogos brasileiros com energia de fliperama.")),
+          h("span", { className: "result-label" }, featuredGames.length + " selecionados")
+        ),
+        h(
+          "div",
+          { className: "featured-grid" },
+          featuredGames.map(function (game) {
+            return h(FeaturedCard, { key: game.title, game: game });
+          })
+        )
+      );
+    }
+
+    function CatalogSection({ gamesToShow, total, resetFilters }) {
+      return h(
+        "section",
+        { className: "section", id: "catalogo", "aria-labelledby": "catalogo-title" },
+        h(
+          "div",
+          { className: "section-header" },
+          h("div", null, h("h2", { id: "catalogo-title" }, "Cat\u00e1logo arcade"), h("p", null, "Busca e filtros renderizados com React.")),
+          h("span", { className: "result-label" }, gamesToShow.length + " de " + total + " jogos")
+        ),
+        gamesToShow.length > 0
+          ? h(
+              "div",
+              { className: "catalog-grid" },
+              gamesToShow.map(function (game) {
+                return h(GameCard, { key: game.title, game: game });
+              })
+            )
+          : h(
+              "div",
+              { className: "empty-state" },
+              h("h3", null, "Nenhum jogo encontrado"),
+              h("p", null, "Tente buscar por outro nome, est\u00fadio ou categoria para explorar a curadoria."),
+              h("button", { className: "primary-action", type: "button", onClick: resetFilters }, h(Icon, { name: "arrow-counterclockwise" }), "Limpar filtros")
+            )
+      );
+    }
+
+    function AboutBand() {
+      return h(
+        "section",
+        { className: "about-band", "aria-labelledby": "legado-title" },
+        h(
+          "div",
+          null,
+          h("h2", { id: "legado-title" }, "O legado do arcade brasileiro"),
+          h(
+            "p",
+            null,
+            "Inspirada pela m\u00edstica figura da M\u00e3e das \u00c1guas, a IARA GAMES conecta jogadores a produ\u00e7\u00f5es nacionais, preserva mem\u00f3ria de fliperama e destaca est\u00fadios que continuam expandindo a cena brasileira."
+          )
+        ),
+        h("img", { className: "about-logo", src: "img/logo.png", alt: "" })
+      );
+    }
+
+    function App() {
+      const [query, setQuery] = useState("");
+      const [activeCategory, setActiveCategory] = useState("Todos");
+      const [quickFilter, setQuickFilter] = useState("Todos");
+      const [language, setLanguage] = useState("pt-BR");
+      const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+      const filteredGames = useMemo(
+        function () {
+          const search = normalizeText(query.trim());
+
+          return games.filter(function (game) {
+            const matchesCategory = activeCategory === "Todos" || game.category === activeCategory || game.tags.includes(activeCategory);
+            const matchesQuick = quickFilter === "Todos" || game.tags.includes(quickFilter) || game.badge === quickFilter;
+            const searchableText = normalizeText([game.title, game.category, game.studio, game.description, game.tags.join(" ")].join(" "));
+            const matchesSearch = !search || searchableText.includes(search);
+
+            return matchesCategory && matchesQuick && matchesSearch;
+          });
+        },
+        [query, activeCategory, quickFilter]
+      );
+
+      function resetFilters() {
+        setQuery("");
+        setActiveCategory("Todos");
+        setQuickFilter("Todos");
+      }
+
+      return h(
+        "div",
+        { className: "app" },
+        h(Header, {
+          query: query,
+          setQuery: setQuery,
+          quickFilter: quickFilter,
+          setQuickFilter: setQuickFilter,
+          language: language,
+          setLanguage: setLanguage,
+          openMenu: function () {
+            setIsMenuOpen(true);
+          }
+        }),
+        h(
+          "div",
+          { className: "page-grid" },
+          h(Sidebar, {
+            activeCategory: activeCategory,
+            setActiveCategory: setActiveCategory,
+            isOpen: isMenuOpen,
+            closeMenu: function () {
+              setIsMenuOpen(false);
+            }
+          }),
+          h(
+            "main",
+            { className: "content", id: "conteudo" },
+            h(Hero, { resetFilters: resetFilters }),
+            h(StatsRow, null),
+            h(FeaturedSection, null),
+            h(CatalogSection, { gamesToShow: filteredGames, total: games.length, resetFilters: resetFilters }),
+            h(AboutBand, null),
+            h("footer", { className: "footer" }, h("p", null, "\u00a9 2026 IARA GAMES - A maior cole\u00e7\u00e3o de jogos brasileiros estilo arcade."))
+          )
+        )
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+  </script>
 </body>
 </html>

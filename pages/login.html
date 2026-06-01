@@ -4,80 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>IARA GAMES — Login</title>
+  <meta name="theme-color" content="#08111f">
+  <title>IARA GAMES - Login</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Audiowide&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Audiowide&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="../css/custom.css" rel="stylesheet">
+  <link href="../css/iara-react.css" rel="stylesheet">
 </head>
-<body>
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<body class="iara-react-page">
+  <a class="iara-skip-link" href="#conteudo">Pular para o conte&uacute;do</a>
+  <div id="root"></div>
 
-<header>
-  <nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container align-items-center">
-      <a class="navbar-brand brand d-flex align-items-center" href="../index.html">
-        <img src="../img/logo.png" alt="Logo da IARA GAMES">
-      </a>
-      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Alternar navegação">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-center center-nav" id="navMain">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
-          <li class="nav-item"><a class="nav-link" href="../pages/loja.html">Loja</a></li>
-          <li class="nav-item"><a class="nav-link" href="../pages/suporte.html">Suporte</a></li>
-          <li class="nav-item"><a class="nav-link" href="../pages/sobre.html">Sobre</a></li>
-        </ul>
-      </div>
-      <div class="right-actions d-none d-lg-flex gap-2 ms-3">
-        <a class="btn btn-pill" href="../pages/login.html">Login</a>
-        <a class="btn btn-pill" href="../pages/login.html">Criar conta</a>
-      </div>
-    </div>
-  </nav>
-</header>
+  <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="../js/iara-shell.js"></script>
+  <script>
+    const { h, Shell, PageHero, SectionHeader, Icon, render } = window.IaraUI;
 
-<main id="conteudo" class="pb-5">
-  <section class="container my-5" aria-label="Formulário de login">
-    <div class="boxed-panel" style="max-width:560px;margin:auto">
-      <h1 class="display-6 title-glow text-center mb-3">Entrar na conta</h1>
-      <form class="row g-3 needs-validation" novalidate>
-        <div class="col-12">
-          <label for="email" class="form-label">E-mail</label>
-          <input id="email" type="email" class="form-control" placeholder="Digite seu e-mail" required>
-          <div class="invalid-feedback">Informe um e-mail válido.</div>
-        </div>
-        <div class="col-12">
-          <label for="senha" class="form-label">Senha</label>
-          <input id="senha" type="password" class="form-control" placeholder="Digite sua senha" required minlength="6">
-          <div class="invalid-feedback">A senha deve ter ao menos 6 caracteres.</div>
-        </div>
-        <div class="col-12">
-          <button class="btn btn-buy w-100" type="submit">Entrar</button>
-        </div>
-        <p class="m-0 text-center">Não tem uma conta? <a href="#" class="link-light">Crie agora</a></p>
-      </form>
-    </div>
-  </section>
-</main>
+    function LoginPage() {
+      return h(
+        Shell,
+        { activePage: 'login' },
+        h(PageHero, {
+          eyebrow: 'Acesso IARA',
+          title: 'Entrar na conta',
+          description: 'Acesse sua conta para acompanhar compras, chamados e novidades da curadoria arcade brasileira.',
+          icon: 'box-arrow-in-right'
+        }),
+        h(
+          'section',
+          { className: 'iara-section', 'aria-label': 'Formul\u00e1rio de login' },
+          h(SectionHeader, {
+            title: 'Login',
+            description: 'Use seu e-mail e senha cadastrados.'
+          }),
+          h(
+            'div',
+            { className: 'iara-panel is-center' },
+            h(
+              'form',
+              { className: 'row g-3 needs-validation iara-form', noValidate: true },
+              h(
+                'div',
+                { className: 'col-12' },
+                h('label', { htmlFor: 'email', className: 'form-label' }, 'E-mail'),
+                h('input', { id: 'email', type: 'email', className: 'form-control', placeholder: 'Digite seu e-mail', required: true }),
+                h('div', { className: 'invalid-feedback' }, 'Informe um e-mail v\u00e1lido.')
+              ),
+              h(
+                'div',
+                { className: 'col-12' },
+                h('label', { htmlFor: 'senha', className: 'form-label' }, 'Senha'),
+                h('input', { id: 'senha', type: 'password', className: 'form-control', placeholder: 'Digite sua senha', required: true, minLength: 6 }),
+                h('div', { className: 'invalid-feedback' }, 'A senha deve ter ao menos 6 caracteres.')
+              ),
+              h(
+                'div',
+                { className: 'col-12' },
+                h('button', { className: 'btn iara-btn w-100', type: 'submit' }, h(Icon, { name: 'unlock-fill' }), 'Entrar')
+              ),
+              h(
+                'p',
+                { className: 'm-0 text-center iara-muted' },
+                'N\u00e3o tem uma conta? ',
+                h('a', { href: '#', className: 'link-light fw-bold' }, 'Crie agora')
+              )
+            )
+          )
+        )
+      );
+    }
 
-<footer class="py-3 text-center">
-  <div class="container small">© 2025 IARA GAMES — Todos os direitos reservados.</div>
-</footer>
-
-<script>
-(() => {
-  'use strict';
-  const forms = document.querySelectorAll('.needs-validation');
-  Array.from(forms).forEach(form => {
-    form.addEventListener('submit', event => {
-      if (!form.checkValidity()) { event.preventDefault(); event.stopPropagation(); }
-      form.classList.add('was-validated');
-    }, false);
-  });
-})();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    render(h(LoginPage));
+  </script>
+  <script>
+    (() => {
+      'use strict';
+      const forms = document.querySelectorAll('.needs-validation');
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

@@ -4,245 +4,313 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>IARA GAMES — Suporte</title>
+  <meta name="theme-color" content="#08111f">
+  <title>IARA GAMES - Suporte</title>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Audiowide&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Audiowide&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="../css/custom.css" rel="stylesheet">
+  <link href="../css/iara-react.css" rel="stylesheet">
 </head>
-<body>
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<body class="iara-react-page">
+  <a class="iara-skip-link" href="#conteudo">Pular para o conte&uacute;do</a>
+  <div id="root"></div>
 
-<header>
-  <nav class="navbar navbar-expand-lg navbar-dark">
-    <div class="container align-items-center">
-      <a class="navbar-brand brand d-flex align-items-center" href="../index.html">
-        <img src="../img/logo.png" alt="Logo da IARA GAMES">
-      </a>
-      <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Alternar navegação">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-center center-nav" id="navMain">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link" href="../index.html">Início</a></li>
-          <li class="nav-item"><a class="nav-link" href="../pages/loja.html">Loja</a></li>
-          <li class="nav-item"><a class="nav-link" href="../pages/suporte.html" aria-current="page">Suporte</a></li>
-          <li class="nav-item"><a class="nav-link" href="../pages/sobre.html">Sobre</a></li>
-        </ul>
-      </div>
-      <div class="right-actions d-none d-lg-flex gap-2 ms-3">
-        <a class="btn btn-pill" href="../pages/login.html">Login</a>
-        <a class="btn btn-pill" href="../pages/login.html">Criar conta</a>
-      </div>
-    </div>
-  </nav>
-</header>
+  <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="../js/iara-shell.js"></script>
+  <script>
+    const { h, Shell, PageHero, SectionHeader, Icon, render } = window.IaraUI;
 
-<main id="conteudo" class="pb-5">
-  <section class="container text-center mt-5">
-    <h1 class="display-5 title-glow">Suporte</h1>
-    <p class="mt-3">Precisa de ajuda? Fale com a gente.</p>
-  </section>
-  <section class="container my-5">
-    <div class="boxed-panel">
-      <form id="supportForm" class="row g-3 needs-validation" novalidate aria-label="Formulário de suporte">
+    const faqs = [
+      {
+        id: 'faq1',
+        title: 'Como acompanhar um pedido?',
+        body: h('span', null, 'V\u00e1 em ', h('strong', null, 'Loja'), ' e confira o status do pedido. Se precisar, informe o ', h('strong', null, 'n\u00famero do pedido'), ' no formul\u00e1rio acima.')
+      },
+      {
+        id: 'faq2',
+        title: 'Esqueci minha senha. E agora?',
+        body: h('span', null, 'Use a tela de ', h('strong', null, 'Login'), ' para recuperar o acesso. Se n\u00e3o funcionar, selecione ', h('strong', null, 'Conta / Login'), ' no suporte.')
+      },
+      {
+        id: 'faq3',
+        title: 'Meu jogo travou. O que enviar no suporte?',
+        body: h('span', null, 'Informe a ', h('strong', null, 'plataforma'), ', o que voc\u00ea estava fazendo, e os passos para reproduzir. Prints ajudam muito.')
+      }
+    ];
 
-        <!-- Progresso (UX) -->
-        <div class="col-12">
-          <div class="d-flex justify-content-between align-items-center">
-            <span class="small helper-muted">Progresso do chamado</span>
-            <span id="progressLabel" class="small fw-semibold">0%</span>
-          </div>
-          <div class="progress mt-2" role="progressbar" aria-label="Progresso do formulário" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-            <div id="progressBar" class="progress-bar" style="width:0%"></div>
-          </div>
-        </div>
+    function SupportForm() {
+      return h(
+        'form',
+        { id: 'supportForm', className: 'row g-3 needs-validation iara-form', noValidate: true, 'aria-label': 'Formul\u00e1rio de suporte' },
+        h(
+          'div',
+          { className: 'col-12' },
+          h(
+            'div',
+            { className: 'd-flex justify-content-between align-items-center' },
+            h('span', { className: 'small helper-muted' }, 'Progresso do chamado'),
+            h('span', { id: 'progressLabel', className: 'small fw-semibold' }, '0%')
+          ),
+          h(
+            'div',
+            { className: 'progress mt-2', role: 'progressbar', 'aria-label': 'Progresso do formul\u00e1rio', 'aria-valuenow': '0', 'aria-valuemin': '0', 'aria-valuemax': '100' },
+            h('div', { id: 'progressBar', className: 'progress-bar', style: { width: '0%' } })
+          )
+        ),
+        h(
+          'div',
+          { className: 'col-md-6' },
+          h('label', { htmlFor: 'nome', className: 'form-label' }, 'Nome'),
+          h('input', { id: 'nome', className: 'form-control', placeholder: 'Seu nome', required: true }),
+          h('div', { className: 'invalid-feedback' }, 'Por favor, informe seu nome.')
+        ),
+        h(
+          'div',
+          { className: 'col-md-6' },
+          h('label', { htmlFor: 'email', className: 'form-label' }, 'E-mail'),
+          h('input', { id: 'email', type: 'email', className: 'form-control', placeholder: 'seu@email.com', required: true }),
+          h('div', { className: 'invalid-feedback' }, 'Informe um e-mail v\u00e1lido.')
+        ),
+        h(
+          'div',
+          { className: 'col-md-6' },
+          h('label', { htmlFor: 'categoria', className: 'form-label' }, 'Categoria'),
+          h(
+            'select',
+            { id: 'categoria', className: 'form-select', required: true, defaultValue: '' },
+            h('option', { value: '' }, 'Selecione...'),
+            h('option', { value: 'compra' }, 'Compra / Pagamento'),
+            h('option', { value: 'tecnico' }, 'Problema t\u00e9cnico'),
+            h('option', { value: 'conta' }, 'Conta / Login'),
+            h('option', { value: 'sugestao' }, 'Sugest\u00e3o')
+          ),
+          h('div', { className: 'invalid-feedback' }, 'Selecione uma categoria.')
+        ),
+        h(
+          'div',
+          { className: 'col-md-6' },
+          h('label', { className: 'form-label d-block' }, 'Prioridade'),
+          h(
+            'div',
+            { className: 'btn-group', role: 'group', 'aria-label': 'Prioridade do chamado' },
+            h('input', { type: 'radio', className: 'btn-check', name: 'prioridade', id: 'prioNormal', value: 'normal', autoComplete: 'off', defaultChecked: true }),
+            h('label', { className: 'btn btn-outline-info', htmlFor: 'prioNormal' }, 'Normal'),
+            h('input', { type: 'radio', className: 'btn-check', name: 'prioridade', id: 'prioAlta', value: 'alta', autoComplete: 'off' }),
+            h('label', { className: 'btn btn-outline-warning', htmlFor: 'prioAlta' }, 'Alta')
+          ),
+          h('div', { id: 'slaText', className: 'form-text helper-muted' }, 'Resposta estimada: at\u00e9 24h \u00fateis.')
+        ),
+        h(
+          'div',
+          { className: 'col-md-6 d-none', id: 'pedidoWrap' },
+          h('label', { htmlFor: 'pedido', className: 'form-label' }, 'N\u00famero do pedido'),
+          h('input', { id: 'pedido', className: 'form-control', placeholder: 'Ex.: IG-12345' }),
+          h('div', { className: 'invalid-feedback' }, 'Informe o n\u00famero do pedido (m\u00edn. 5 caracteres).')
+        ),
+        h(
+          'div',
+          { className: 'col-md-6 d-none', id: 'plataformaWrap' },
+          h('label', { htmlFor: 'plataforma', className: 'form-label' }, 'Plataforma'),
+          h(
+            'select',
+            { id: 'plataforma', className: 'form-select', defaultValue: '' },
+            h('option', { value: '' }, 'Selecione...'),
+            h('option', { value: 'windows' }, 'PC (Windows)'),
+            h('option', { value: 'linux' }, 'PC (Linux)'),
+            h('option', { value: 'mac' }, 'Mac'),
+            h('option', { value: 'ps' }, 'PlayStation'),
+            h('option', { value: 'xbox' }, 'Xbox'),
+            h('option', { value: 'switch' }, 'Nintendo Switch'),
+            h('option', { value: 'mobile' }, 'Mobile')
+          ),
+          h('div', { className: 'invalid-feedback' }, 'Selecione a plataforma.')
+        ),
+        h(
+          'div',
+          { className: 'col-12' },
+          h('label', { htmlFor: 'assunto', className: 'form-label' }, 'Assunto'),
+          h('input', { id: 'assunto', className: 'form-control', placeholder: 'Ex.: Problema com compra', list: 'assuntosSugestao', required: true }),
+          h('datalist', { id: 'assuntosSugestao' }),
+          h('div', { className: 'invalid-feedback' }, 'Descreva o assunto.')
+        ),
+        h(
+          'div',
+          { className: 'col-12' },
+          h(
+            'div',
+            { className: 'd-flex justify-content-between align-items-center' },
+            h('label', { htmlFor: 'mensagem', className: 'form-label mb-0' }, 'Mensagem'),
+            h('span', { className: 'small helper-muted' }, h('span', { id: 'msgCount' }, '0'), '/500')
+          ),
+          h('textarea', { id: 'mensagem', className: 'form-control', rows: 5, maxLength: 500, placeholder: 'Descreva o que aconteceu', required: true }),
+          h('div', { id: 'msgHint', className: 'form-text helper-muted' }, 'Dica: inclua passos para reproduzir, prints e hor\u00e1rio aproximado.'),
+          h('div', { className: 'invalid-feedback' }, 'Escreva sua mensagem.')
+        ),
+        h(
+          'div',
+          { className: 'col-12' },
+          h(
+            'div',
+            { className: 'd-flex gap-2 flex-wrap align-items-center' },
+            h(
+              'button',
+              { id: 'btnEnviar', className: 'btn iara-btn', type: 'submit' },
+              h('span', { className: 'btn-label' }, 'Enviar'),
+              h('span', { className: 'spinner-border spinner-border-sm d-none', 'aria-hidden': 'true' })
+            ),
+            h('button', { id: 'btnLimpar', className: 'btn iara-btn is-secondary', type: 'button' }, 'Limpar'),
+            h('span', { id: 'draftStatus', className: 'small helper-muted ms-auto', 'aria-live': 'polite' })
+          )
+        )
+      );
+    }
 
-        <div class="col-md-6">
-          <label for="nome" class="form-label">Nome</label>
-          <input id="nome" class="form-control" placeholder="Seu nome" required>
-          <div class="invalid-feedback">Por favor, informe seu nome.</div>
-        </div>
-        <div class="col-md-6">
-          <label for="email" class="form-label">E-mail</label>
-          <input id="email" type="email" class="form-control" placeholder="seu@email.com" required>
-          <div class="invalid-feedback">Informe um e-mail válido.</div>
-        </div>
+    function FAQSection() {
+      return h(
+        'section',
+        { className: 'iara-section' },
+        h(SectionHeader, {
+          title: 'Perguntas frequentes',
+          description: 'A busca continua filtrando perguntas e respostas em tempo real.'
+        }),
+        h(
+          'div',
+          { className: 'iara-panel' },
+          h(
+            'div',
+            { className: 'row g-3 mb-3' },
+            h(
+              'div',
+              { className: 'col-md-6 mx-auto' },
+              h('label', { htmlFor: 'faqSearch', className: 'form-label' }, 'Buscar no FAQ'),
+              h('input', { id: 'faqSearch', className: 'form-control', placeholder: 'Digite palavras-chave (ex.: pedido, login, pix)', 'aria-describedby': 'faqHelp' }),
+              h('div', { id: 'faqHelp', className: 'form-text helper-muted' }, 'A busca filtra perguntas e respostas em tempo real.')
+            )
+          ),
+          h(
+            'div',
+            { className: 'accordion', id: 'faqAccordion' },
+            faqs.map(function (faq) {
+              const headingId = faq.id + 'h';
+              return h(
+                'div',
+                { className: 'accordion-item faq-item', key: faq.id },
+                h(
+                  'h2',
+                  { className: 'accordion-header', id: headingId },
+                  h(
+                    'button',
+                    { className: 'accordion-button collapsed', type: 'button', 'data-bs-toggle': 'collapse', 'data-bs-target': '#' + faq.id, 'aria-expanded': 'false', 'aria-controls': faq.id },
+                    faq.title
+                  )
+                ),
+                h(
+                  'div',
+                  { id: faq.id, className: 'accordion-collapse collapse', 'aria-labelledby': headingId, 'data-bs-parent': '#faqAccordion' },
+                  h('div', { className: 'accordion-body' }, faq.body)
+                )
+              );
+            })
+          ),
+          h('p', { id: 'faqEmpty', className: 'text-center small helper-muted d-none mb-0 mt-3' }, 'Nenhum resultado encontrado.')
+        )
+      );
+    }
 
-        <!-- Categoria + Prioridade (condicional) -->
-        <div class="col-md-6">
-          <label for="categoria" class="form-label">Categoria</label>
-          <select id="categoria" class="form-select" required>
-            <option value="" selected>Selecione…</option>
-            <option value="compra">Compra / Pagamento</option>
-            <option value="tecnico">Problema técnico</option>
-            <option value="conta">Conta / Login</option>
-            <option value="sugestao">Sugestão</option>
-          </select>
-          <div class="invalid-feedback">Selecione uma categoria.</div>
-        </div>
-        <div class="col-md-6">
-          <label class="form-label d-block">Prioridade</label>
-          <div class="btn-group" role="group" aria-label="Prioridade do chamado">
-            <input type="radio" class="btn-check" name="prioridade" id="prioNormal" value="normal" autocomplete="off" checked>
-            <label class="btn btn-outline-info" for="prioNormal">Normal</label>
+    function SupportFeedback() {
+      return h(
+        React.Fragment,
+        null,
+        h(
+          'div',
+          { className: 'toast-container position-fixed bottom-0 end-0 p-3' },
+          h(
+            'div',
+            { id: 'toastSucesso', className: 'toast text-bg-success border-0', role: 'alert', 'aria-live': 'assertive', 'aria-atomic': 'true' },
+            h(
+              'div',
+              { className: 'd-flex' },
+              h('div', { className: 'toast-body' }, 'Mensagem enviada. Protocolo: ', h('strong', { id: 'protocoloToast' }, '-')),
+              h('button', { type: 'button', className: 'btn-close btn-close-white me-2 m-auto', 'data-bs-dismiss': 'toast', 'aria-label': 'Fechar' })
+            )
+          )
+        ),
+        h(
+          'div',
+          { className: 'modal fade', id: 'modalResumo', tabIndex: -1, 'aria-labelledby': 'modalResumoLabel', 'aria-hidden': 'true' },
+          h(
+            'div',
+            { className: 'modal-dialog modal-lg modal-dialog-centered' },
+            h(
+              'div',
+              { className: 'modal-content' },
+              h(
+                'div',
+                { className: 'modal-header' },
+                h('h2', { className: 'modal-title fs-5', id: 'modalResumoLabel' }, 'Chamado criado'),
+                h('button', { type: 'button', className: 'btn-close', 'data-bs-dismiss': 'modal', 'aria-label': 'Fechar' })
+              ),
+              h(
+                'div',
+                { className: 'modal-body' },
+                h('p', { className: 'mb-1' }, 'Protocolo: ', h('strong', { id: 'protocoloModal' }, '-')),
+                h('p', { className: 'mb-3 helper-muted' }, 'Guarde esse n\u00famero para acompanhamento.'),
+                h(
+                  'div',
+                  { className: 'iara-panel p-3' },
+                  h('h3', { className: 'h6 fw-bold mb-3' }, 'Resumo enviado'),
+                  h(
+                    'ul',
+                    { className: 'mb-0' },
+                    h('li', null, h('strong', null, 'Categoria:'), ' ', h('span', { id: 'resCategoria' }, '-')),
+                    h('li', null, h('strong', null, 'Prioridade:'), ' ', h('span', { id: 'resPrioridade' }, '-')),
+                    h('li', null, h('strong', null, 'Assunto:'), ' ', h('span', { id: 'resAssunto' }, '-')),
+                    h('li', null, h('strong', null, 'E-mail:'), ' ', h('span', { id: 'resEmail' }, '-'))
+                  )
+                )
+              ),
+              h(
+                'div',
+                { className: 'modal-footer' },
+                h('button', { type: 'button', className: 'btn iara-btn is-secondary', 'data-bs-dismiss': 'modal' }, 'Fechar'),
+                h('a', { className: 'btn iara-btn', href: 'suporte.html' }, h(Icon, { name: 'plus-circle-fill' }), 'Abrir novo chamado')
+              )
+            )
+          )
+        )
+      );
+    }
 
-            <input type="radio" class="btn-check" name="prioridade" id="prioAlta" value="alta" autocomplete="off">
-            <label class="btn btn-outline-warning" for="prioAlta">Alta</label>
-          </div>
-          <div id="slaText" class="form-text helper-muted">Resposta estimada: até 24h úteis.</div>
-        </div>
+    function SuportePage() {
+      return h(
+        Shell,
+        { activePage: 'suporte' },
+        h(PageHero, {
+          eyebrow: 'Central IARA',
+          title: 'Suporte',
+          description: 'Precisa de ajuda? Abra um chamado, acompanhe o progresso do preenchimento e consulte respostas frequentes.',
+          icon: 'life-preserver'
+        }),
+        h(
+          'section',
+          { className: 'iara-section' },
+          h(SectionHeader, {
+            title: 'Abrir chamado',
+            description: 'O formul\u00e1rio mant\u00e9m valida\u00e7\u00f5es, rascunho autom\u00e1tico, campos condicionais e resumo final.'
+          }),
+          h('div', { className: 'iara-panel' }, h(SupportForm))
+        ),
+        h(FAQSection),
+        h(SupportFeedback)
+      );
+    }
 
-        <!-- Campos condicionais -->
-        <div class="col-md-6 d-none" id="pedidoWrap">
-          <label for="pedido" class="form-label">Número do pedido</label>
-          <input id="pedido" class="form-control" placeholder="Ex.: IG-12345">
-          <div class="invalid-feedback">Informe o número do pedido (mín. 5 caracteres).</div>
-        </div>
-        <div class="col-md-6 d-none" id="plataformaWrap">
-          <label for="plataforma" class="form-label">Plataforma</label>
-          <select id="plataforma" class="form-select">
-            <option value="" selected>Selecione…</option>
-            <option value="windows">PC (Windows)</option>
-            <option value="linux">PC (Linux)</option>
-            <option value="mac">Mac</option>
-            <option value="ps">PlayStation</option>
-            <option value="xbox">Xbox</option>
-            <option value="switch">Nintendo Switch</option>
-            <option value="mobile">Mobile</option>
-          </select>
-          <div class="invalid-feedback">Selecione a plataforma.</div>
-        </div>
-
-        <div class="col-12">
-          <label for="assunto" class="form-label">Assunto</label>
-          <input id="assunto" class="form-control" placeholder="Ex.: Problema com compra" list="assuntosSugestao" required>
-          <datalist id="assuntosSugestao"></datalist>
-          <div class="invalid-feedback">Descreva o assunto.</div>
-        </div>
-        <div class="col-12">
-          <div class="d-flex justify-content-between align-items-center">
-            <label for="mensagem" class="form-label mb-0">Mensagem</label>
-            <span class="small helper-muted"><span id="msgCount">0</span>/500</span>
-          </div>
-          <textarea id="mensagem" class="form-control" rows="5" maxlength="500" placeholder="Descreva o que aconteceu" required></textarea>
-          <div id="msgHint" class="form-text helper-muted">Dica: inclua passos para reproduzir, prints e horário aproximado.</div>
-          <div class="invalid-feedback">Escreva sua mensagem.</div>
-        </div>
-        <div class="col-12">
-          <div class="d-flex gap-2 flex-wrap align-items-center">
-            <button id="btnEnviar" class="btn btn-buy" type="submit">
-              <span class="btn-label">Enviar</span>
-              <span class="spinner-border spinner-border-sm d-none" aria-hidden="true"></span>
-            </button>
-            <button id="btnLimpar" class="btn btn-pill" type="button">Limpar</button>
-            <span id="draftStatus" class="small helper-muted ms-auto" aria-live="polite"></span>
-          </div>
-        </div>
-      </form>
-    </div>
-  </section>
-
-  <!-- FAQ com busca (JS) -->
-  <section class="container my-5">
-    <div class="boxed-panel">
-      <h2 class="h4 text-center title-glow mb-4">Perguntas frequentes</h2>
-      <div class="row g-3 mb-3">
-        <div class="col-md-6 mx-auto">
-          <label for="faqSearch" class="form-label">Buscar no FAQ</label>
-          <input id="faqSearch" class="form-control" placeholder="Digite palavras-chave (ex.: pedido, login, pix)" aria-describedby="faqHelp">
-          <div id="faqHelp" class="form-text helper-muted">A busca filtra perguntas e respostas em tempo real.</div>
-        </div>
-      </div>
-
-      <div class="accordion" id="faqAccordion">
-        <div class="accordion-item faq-item">
-          <h2 class="accordion-header" id="faq1h">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
-              Como acompanhar um pedido?
-            </button>
-          </h2>
-          <div id="faq1" class="accordion-collapse collapse" aria-labelledby="faq1h" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Vá em <strong>Loja</strong> e confira o status do pedido. Se precisar, informe o <strong>número do pedido</strong> no formulário acima.
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item faq-item">
-          <h2 class="accordion-header" id="faq2h">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
-              Esqueci minha senha. E agora?
-            </button>
-          </h2>
-          <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2h" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Use a tela de <strong>Login</strong> para recuperar o acesso. Se não funcionar, selecione <strong>Conta / Login</strong> no suporte.
-            </div>
-          </div>
-        </div>
-        <div class="accordion-item faq-item">
-          <h2 class="accordion-header" id="faq3h">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
-              Meu jogo travou. O que enviar no suporte?
-            </button>
-          </h2>
-          <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3h" data-bs-parent="#faqAccordion">
-            <div class="accordion-body">
-              Informe a <strong>plataforma</strong>, o que você estava fazendo, e os passos para reproduzir. Prints ajudam muito.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <p id="faqEmpty" class="text-center small helper-muted d-none mb-0 mt-3">Nenhum resultado encontrado.</p>
-    </div>
-  </section>
-</main>
-
-<footer class="py-3 text-center">
-  <div class="container small">© 2025 IARA GAMES — Todos os direitos reservados.</div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="../js/suporte.js"></script>
-
-<!-- Toast (Bootstrap) -->
-<div class="toast-container position-fixed bottom-0 end-0 p-3">
-  <div id="toastSucesso" class="toast text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
-    <div class="d-flex">
-      <div class="toast-body">Mensagem enviada. Protocolo: <strong id="protocoloToast">—</strong></div>
-      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar"></button>
-    </div>
-  </div>
-</div>
-
-<!-- Modal de resumo (Bootstrap) -->
-<div class="modal fade" id="modalResumo" tabindex="-1" aria-labelledby="modalResumoLabel" aria-hidden="true">
-  <div class="modal-dialog modal-lg modal-dialog-centered">
-    <div class="modal-content bg-body">
-      <div class="modal-header">
-        <h2 class="modal-title fs-5" id="modalResumoLabel">Chamado criado</h2>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
-      </div>
-      <div class="modal-body">
-        <p class="mb-1">Protocolo: <strong id="protocoloModal">—</strong></p>
-        <p class="mb-3 helper-muted">Guarde esse número para acompanhamento.</p>
-        <div class="boxed-panel p-3">
-          <h3 class="h6 title-glow mb-3">Resumo enviado</h3>
-          <ul class="mb-0">
-            <li><strong>Categoria:</strong> <span id="resCategoria">—</span></li>
-            <li><strong>Prioridade:</strong> <span id="resPrioridade">—</span></li>
-            <li><strong>Assunto:</strong> <span id="resAssunto">—</span></li>
-            <li><strong>E-mail:</strong> <span id="resEmail">—</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-pill" data-bs-dismiss="modal">Fechar</button>
-        <a class="btn btn-buy" href="suporte.html">Abrir novo chamado</a>
-      </div>
-    </div>
-  </div>
-</div>
+    render(h(SuportePage));
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/suporte.js"></script>
 </body>
 </html>
