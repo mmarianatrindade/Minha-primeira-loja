@@ -1000,12 +1000,13 @@ body.iara-react-page {
   min-height: 100vh;
   margin: 0;
   background:
-linear-gradient(rgba(24, 214, 211, 0.035) 1px, transparent 1px),
-linear-gradient(90deg, rgba(240, 68, 181, 0.03) 1px, transparent 1px),
-linear-gradient(180deg, #121632 0%, var(--iara-page-bg) 48%, #07131a 100%);
+    linear-gradient(rgba(24, 214, 211, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240, 68, 181, 0.03) 1px, transparent 1px),
+    linear-gradient(180deg, #121632 0%, var(--iara-page-bg) 48%, #07131a 100%);
   background-size: 36px 36px, 36px 36px, auto;
   color: var(--iara-text);
   font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-x: hidden;
 }
 
 body.iara-react-page a {
@@ -1058,6 +1059,7 @@ body.iara-react-page img {
   grid-template-columns: auto minmax(260px, 620px) auto;
   align-items: center;
   gap: 16px;
+  min-width: 0;
   padding: 12px 22px;
 }
 
@@ -1347,8 +1349,8 @@ body.iara-react-page img {
   position: absolute;
   inset: 0;
   background:
-linear-gradient(90deg, rgba(8, 17, 31, 0.96) 0%, rgba(8, 17, 31, 0.72) 42%, rgba(8, 17, 31, 0.08) 100%),
-linear-gradient(180deg, transparent 55%, rgba(8, 17, 31, 0.56) 100%);
+    linear-gradient(90deg, rgba(8, 17, 31, 0.96) 0%, rgba(8, 17, 31, 0.72) 42%, rgba(8, 17, 31, 0.08) 100%),
+    linear-gradient(180deg, transparent 55%, rgba(8, 17, 31, 0.56) 100%);
 }
 
 .iara-hero-copy {
@@ -1375,6 +1377,7 @@ linear-gradient(180deg, transparent 55%, rgba(8, 17, 31, 0.56) 100%);
   font-family: "Audiowide", "Orbitron", system-ui, sans-serif;
   font-size: clamp(2rem, 4vw, 3.1rem);
   line-height: 1.08;
+  overflow-wrap: anywhere;
   text-shadow: 0 0 22px rgba(24, 214, 211, 0.22);
 }
 
@@ -1387,6 +1390,7 @@ linear-gradient(180deg, transparent 55%, rgba(8, 17, 31, 0.56) 100%);
   margin: 0;
   color: #d7e3f8;
   line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
 .iara-section {
@@ -1398,6 +1402,7 @@ linear-gradient(180deg, transparent 55%, rgba(8, 17, 31, 0.56) 100%);
   align-items: end;
   justify-content: space-between;
   gap: 16px;
+  min-width: 0;
   margin-bottom: 14px;
 }
 
@@ -1413,6 +1418,7 @@ linear-gradient(180deg, transparent 55%, rgba(8, 17, 31, 0.56) 100%);
   color: var(--iara-muted);
   font-size: 0.9rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .iara-panel {
@@ -1420,6 +1426,7 @@ linear-gradient(180deg, transparent 55%, rgba(8, 17, 31, 0.56) 100%);
   border-radius: var(--iara-radius);
   background: rgba(255, 255, 255, 0.055);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  min-width: 0;
   padding: 20px;
 }
 
@@ -1673,157 +1680,230 @@ body.iara-react-page .accordion-button::after {
 
 @media (max-width: 1180px) {
   .iara-header-inner {
-grid-template-columns: auto minmax(220px, 1fr);
+    grid-template-columns: auto minmax(220px, 1fr);
   }
 
   .iara-header-actions {
-grid-column: 1 / -1;
-justify-content: space-between;
+    grid-column: 1 / -1;
+    justify-content: space-between;
   }
 
   .iara-card-grid {
-grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 960px) {
   .iara-icon-btn {
-display: inline-flex;
+    display: inline-flex;
   }
 
   .iara-brand {
-min-width: 0;
+    min-width: 0;
   }
 
   .iara-brand-subtitle {
-display: none;
+    display: none;
   }
 
   .iara-page-grid {
-display: block;
+    display: block;
   }
 
   .iara-sidebar {
-position: fixed;
-top: 0;
-left: 0;
-z-index: 80;
-width: min(86vw, 320px);
-height: 100vh;
-transform: translateX(-105%);
-transition: transform 0.22s ease;
-box-shadow: 18px 0 40px rgba(0, 0, 0, 0.38);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 80;
+    width: min(86vw, 320px);
+    height: 100vh;
+    transform: translateX(-105%);
+    transition: transform 0.22s ease;
+    box-shadow: 18px 0 40px rgba(0, 0, 0, 0.38);
   }
 
   .iara-sidebar.is-open {
-transform: translateX(0);
+    transform: translateX(0);
   }
 
   .iara-sidebar-close {
-display: inline-flex;
+    display: inline-flex;
   }
 
   .iara-sidebar-backdrop {
-position: fixed;
-inset: 0;
-z-index: 70;
-border: 0;
-background: rgba(2, 8, 20, 0.62);
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    border: 0;
+    background: rgba(2, 8, 20, 0.62);
   }
 
   .iara-sidebar-backdrop.is-visible {
-display: block;
+    display: block;
   }
 
   .iara-content {
-padding: 18px;
+    padding: 18px;
   }
 
   .iara-kpi-grid {
-grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 720px) {
+  .iara-app,
+  .iara-page-grid {
+    max-width: 100vw;
+  }
+
+  .iara-header,
+  .iara-content {
+    width: 100vw;
+    max-width: 100vw;
+  }
+
+  .iara-header {
+    overflow: hidden;
+  }
+
   .iara-header-inner {
-grid-template-columns: auto minmax(0, 1fr) auto;
-gap: 10px;
-padding: 10px 14px;
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    width: 100%;
+    padding: 10px 88px 10px 12px;
   }
 
   .iara-brand {
-grid-column: 1 / 3;
+    gap: 8px;
+    grid-column: 1;
+  }
+
+  .iara-brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .iara-brand-title {
+    font-size: 0.9rem;
   }
 
   .iara-search {
-grid-column: 1 / -1;
-order: 3;
+    grid-column: 1;
+    order: 3;
   }
 
   .iara-header-actions {
-grid-column: 3;
-grid-row: 1;
-justify-content: flex-end;
-order: 2;
+    position: absolute;
+    top: 10px;
+    right: 44px;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .iara-action,
+  .iara-icon-btn {
+    flex: 0 0 38px;
+    width: 38px;
+    min-width: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+
+  .iara-header-actions .iara-action {
+    display: none;
   }
 
   .iara-chip-row,
   .iara-language,
   .iara-action span {
-display: none;
+    display: none;
   }
 
   .iara-content {
-padding: 14px;
+    padding: 14px;
   }
 
   .iara-hero.is-compact {
-min-height: 330px;
+    min-height: 330px;
   }
 
   .iara-hero::after {
-background: linear-gradient(180deg, rgba(8, 17, 31, 0.2), rgba(8, 17, 31, 0.96) 58%, rgba(8, 17, 31, 0.98));
+    background: linear-gradient(180deg, rgba(8, 17, 31, 0.2), rgba(8, 17, 31, 0.96) 58%, rgba(8, 17, 31, 0.98));
   }
 
   .iara-hero-copy {
-display: flex;
-min-height: 330px;
-flex-direction: column;
-justify-content: flex-end;
-padding: 22px;
+    display: flex;
+    max-width: 340px;
+    min-height: 330px;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+  }
+
+  .iara-title {
+    font-size: 1.72rem;
+    line-height: 1.12;
   }
 
   .iara-section-header {
-align-items: flex-start;
-flex-direction: column;
+    align-items: flex-start;
+    flex-direction: column;
   }
 
+  .iara-section-header > div {
+    max-width: 340px;
+  }
+
+  .iara-kpi-grid,
   .iara-card-grid,
   .iara-profile {
-grid-template-columns: 1fr;
+    grid-template-columns: 1fr;
   }
 
   .iara-profile {
-text-align: center;
+    text-align: center;
   }
 
   .iara-profile img {
-margin-inline: auto;
+    margin-inline: auto;
+  }
+
+  .iara-panel {
+    padding: 16px;
   }
 }
 
 @media (max-width: 460px) {
   .iara-brand-title {
-font-size: 0.92rem;
+    font-size: 0.84rem;
   }
 
   .iara-brand-mark {
-width: 42px;
-height: 42px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .iara-action,
+  .iara-icon-btn {
+    flex-basis: 36px;
+    width: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .iara-title {
+    font-size: 1.48rem;
+  }
+
+  .iara-hero-copy,
+  .iara-section-header > div {
+    max-width: 310px;
   }
 
   .iara-kpi-grid {
-grid-template-columns: 1fr;
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1857,4 +1937,215 @@ grid-template-columns: 1fr;
   background: rgba(255, 255, 255, 0.055);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
   padding: 2rem;
+}
+
+/* 07. Loja e cadastro
+   ========================================================================== */
+
+.iara-store-highlight {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.iara-highlight-card {
+  position: relative;
+  min-height: 190px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--iara-radius);
+  background: var(--iara-surface);
+  color: var(--iara-text);
+  padding: 0;
+  text-align: left;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+
+.iara-highlight-card img {
+  width: 100%;
+  height: 100%;
+  min-height: 190px;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.24s ease;
+}
+
+.iara-highlight-card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 72%;
+  background: linear-gradient(180deg, transparent, rgba(2, 8, 20, 0.92));
+}
+
+.iara-highlight-card:hover img {
+  transform: scale(1.05);
+}
+
+.iara-highlight-card .iara-badge,
+.iara-highlight-card strong {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  right: 12px;
+}
+
+.iara-highlight-card .iara-badge {
+  top: 12px;
+  right: auto;
+}
+
+.iara-highlight-card strong {
+  bottom: 12px;
+  color: #ffffff;
+  font-weight: 900;
+}
+
+.iara-store-toolbar {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--iara-line);
+  border-radius: var(--iara-radius);
+  background: rgba(255, 255, 255, 0.055);
+  padding: 14px;
+}
+
+.iara-store-search {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--iara-line);
+  border-radius: var(--iara-radius);
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--iara-muted);
+  padding: 0 14px;
+}
+
+.iara-store-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--iara-text);
+  padding-left: 10px;
+}
+
+.iara-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.iara-filter-pill {
+  min-height: 36px;
+  border: 1px solid var(--iara-line);
+  border-radius: var(--iara-radius);
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--iara-text);
+  padding: 0 10px;
+  font-weight: 800;
+}
+
+.iara-filter-pill:hover,
+.iara-filter-pill.is-active {
+  border-color: var(--iara-line-strong);
+  background: rgba(24, 214, 211, 0.16);
+}
+
+.iara-filter-pill.is-active {
+  color: #061317;
+  background: linear-gradient(135deg, var(--iara-cyan), #8cf4d5);
+}
+
+.iara-product-topline,
+.iara-product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.iara-product-year {
+  color: var(--iara-muted);
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.iara-product-meta {
+  display: grid;
+  gap: 6px;
+  margin: 4px 0 14px;
+  color: #d7e3f8;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.iara-product-meta span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.iara-product-footer {
+  margin-top: auto;
+}
+
+.iara-modal-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 0;
+}
+
+.iara-modal-facts div {
+  border: 1px solid var(--iara-line);
+  border-radius: var(--iara-radius);
+  background: rgba(255, 255, 255, 0.055);
+  padding: 10px;
+}
+
+.iara-modal-facts dt {
+  color: var(--iara-muted);
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.iara-modal-facts dd {
+  margin: 3px 0 0;
+  color: var(--iara-text);
+  font-weight: 800;
+}
+
+.iara-form-divider {
+  border-color: var(--iara-line);
+  margin: 6px 0 16px;
+}
+
+#cadastroProgressBar {
+  width: 0%;
+}
+
+@media (max-width: 1180px) {
+  .iara-store-highlight {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .iara-store-highlight,
+  .iara-modal-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .iara-product-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .iara-product-footer .iara-btn {
+    width: 100%;
+  }
 }

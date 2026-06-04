@@ -21,129 +21,236 @@
   <script src="../js/iara-shell.js"></script>
   <script>
     const { h, Shell, PageHero, SectionHeader, Icon, render } = window.IaraUI;
+    const { useMemo, useState } = React;
 
     const products = [
       {
-        id: 'modal_alkimya',
-        title: 'Alkimya Memories of the Last Alchemist',
-        category: 'Aventura',
+        id: 'modal_mullet',
+        title: 'MULLET MADJACK',
+        category: 'FPS Arcade',
+        studio: 'HAMMER95 / Epopeia Games',
+        year: '2024',
+        mode: 'Solo',
+        price: 'R$ 59,90',
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2111190/header.jpg',
+        alt: 'Capa de MULLET MADJACK com arte cyberpunk e visual de anime retr\u00f4.',
+        description: 'FPS fren\u00e9tico com tempo como vida, ranking, combos e energia de fliperama moderno.',
+        details: 'Tiro em primeira pessoa brasileiro com ritmo arcade, campanha estilizada e foco em repetir fases para melhorar tempo e pontua\u00e7\u00e3o.',
+        featured: true,
+        tags: ['Novidade', 'Arcade', 'A\u00e7\u00e3o']
+      },
+      {
+        id: 'modal_squad51',
+        title: 'Squad 51 vs. the Flying Saucers',
+        category: "Shoot 'em up",
+        studio: 'Loomiarts / Fehorama Filmes',
+        year: '2022',
+        mode: 'Solo / Co-op local',
         price: 'R$ 49,90',
-        image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRv9IWHe1AVrNObFRt3ZhdH6J9y5u4HE3hVqg&s',
-        alt: 'Capa de Alkimya, mostrando um alquimista cercado por luzes m\u00edsticas em tons roxos',
-        description: 'Misture magia e alquimia para reescrever destinos.',
-        details: 'Descri\u00e7\u00e3o detalhada do jogo Alkimya Memories of the Last Alchemist e seus recursos.'
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1378800/header.jpg',
+        alt: 'Capa de Squad 51 vs. the Flying Saucers com avi\u00f5es enfrentando discos voadores.',
+        description: 'Naves, alien\u00edgenas e cinema sci-fi dos anos 1950 em um shoot em up brasileiro.',
+        details: 'Arcade de nave com gameplay 2D, cen\u00e1rios 3D e cutscenes live-action inspiradas em filmes de fic\u00e7\u00e3o cient\u00edfica cl\u00e1ssicos.',
+        featured: true,
+        tags: ['Arcade', 'Cooperativo', 'Retr\u00f4']
+      },
+      {
+        id: 'modal_blazing',
+        title: 'Blazing Chrome',
+        category: "Run 'n gun",
+        studio: 'JoyMasher',
+        year: '2019',
+        mode: 'Solo / Co-op local',
+        price: 'R$ 59,90',
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/609110/header.jpg',
+        alt: 'Capa de Blazing Chrome com soldados futuristas enfrentando rob\u00f4s.',
+        description: 'A\u00e7\u00e3o retr\u00f4 explosiva, chefes gigantes e coopera\u00e7\u00e3o local em alta velocidade.',
+        details: 'Run and gun brasileiro inspirado nos cl\u00e1ssicos de fliperama, com fases intensas, armas variadas e chefes mec\u00e2nicos.',
+        featured: true,
+        tags: ['Arcade', 'Cooperativo', 'A\u00e7\u00e3o']
+      },
+      {
+        id: 'modal_horizon',
+        title: 'Horizon Chase Turbo',
+        category: 'Corrida',
+        studio: 'Aquiris',
+        year: '2018',
+        mode: 'Solo / Multiplayer local',
+        price: 'R$ 39,90',
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/389140/header.jpg',
+        alt: 'Capa de Horizon Chase Turbo com carros esportivos em corrida colorida.',
+        description: 'Corrida arcade brasileira com visual vibrante, drift r\u00e1pido e nostalgia anos 90.',
+        details: 'Jogo de corrida inspirado em cl\u00e1ssicos do arcade, com pistas pelo mundo, trilha marcante e multiplayer local.',
+        featured: true,
+        tags: ['Arcade', 'Corrida', 'Popular']
+      },
+      {
+        id: 'modal_pocket',
+        title: 'Pocket Bravery',
+        category: 'Luta',
+        studio: 'Statera Studio',
+        year: '2023',
+        mode: 'Solo / Versus',
+        price: 'R$ 69,90',
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1555150/header.jpg',
+        alt: 'Capa de Pocket Bravery com lutadores em pixel art.',
+        description: 'Jogo de luta brasileiro com combos r\u00e1pidos, pixel art e clima competitivo.',
+        details: 'Experi\u00eancia de luta com modos arcade, treino, versus e personagens com golpes elementais.',
+        featured: true,
+        tags: ['Arcade', 'Luta', 'Competitivo']
+      },
+      {
+        id: 'modal_99vidas',
+        title: '99Vidas',
+        category: "Beat 'em up",
+        studio: 'QUByte Interactive',
+        year: '2016',
+        mode: 'Solo / Co-op',
+        price: 'R$ 29,90',
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/557180/header.jpg',
+        alt: 'Capa de 99Vidas com personagens em pancadaria estilo arcade.',
+        description: 'Pancadaria lateral brasileira com humor, combos e alma de fliperama.',
+        details: 'Beat em up com fases, chefes e multiplayer cooperativo inspirado em cl\u00e1ssicos dos anos 80 e 90.',
+        tags: ['Arcade', 'Cooperativo', 'Retr\u00f4']
+      },
+      {
+        id: 'modal_dandara',
+        title: 'Dandara: Trials of Fear',
+        category: 'Aventura',
+        studio: 'Long Hat House',
+        year: '2018',
+        mode: 'Solo',
+        price: 'R$ 46,90',
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/612390/header.jpg',
+        alt: 'Capa de Dandara com protagonista em mundo fant\u00e1stico.',
+        description: 'Metroidvania brasileiro com movimento \u00fanico e identidade visual forte.',
+        details: 'Aventura 2D sobre liberdade, explora\u00e7\u00e3o e combate em um mundo sem gravidade tradicional.',
+        tags: ['Aventura', 'Pixel art']
+      },
+      {
+        id: 'modal_unsighted',
+        title: 'Unsighted',
+        category: 'A\u00e7\u00e3o',
+        studio: 'Studio Pixel Punk',
+        year: '2021',
+        mode: 'Solo / Co-op local',
+        price: 'R$ 49,90',
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1062110/header.jpg',
+        alt: 'Capa de Unsighted com androide guerreira em pixel art.',
+        description: 'A\u00e7\u00e3o e explora\u00e7\u00e3o com combate preciso, escolhas urgentes e coop local.',
+        details: 'Aventura de a\u00e7\u00e3o brasileira com puzzles, progress\u00e3o n\u00e3o linear e mundo de androides.',
+        tags: ['A\u00e7\u00e3o', 'Cooperativo', 'Pixel art']
+      },
+      {
+        id: 'modal_oniken',
+        title: 'Oniken: Unstoppable Edition',
+        category: 'A\u00e7\u00e3o retr\u00f4',
+        studio: 'JoyMasher',
+        year: '2012',
+        mode: 'Solo',
+        price: 'R$ 19,90',
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/252010/header.jpg',
+        alt: 'Capa de Oniken com guerreiro em arte retr\u00f4.',
+        description: 'A\u00e7\u00e3o 8-bit brutal, direta e cheia de nostalgia arcade.',
+        details: 'Jogo brasileiro de a\u00e7\u00e3o retr\u00f4 com dificuldade cl\u00e1ssica, chefes e fases inspiradas na era 8-bit.',
+        tags: ['Retr\u00f4', 'A\u00e7\u00e3o']
+      },
+      {
+        id: 'modal_odallus',
+        title: 'Odallus: The Dark Call',
+        category: 'Plataforma',
+        studio: 'JoyMasher',
+        year: '2015',
+        mode: 'Solo',
+        price: 'R$ 24,90',
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/319480/header.jpg',
+        alt: 'Capa de Odallus com guerreiro em fantasia sombria.',
+        description: 'Plataforma e a\u00e7\u00e3o com fantasia sombria, pixel art e desafio old school.',
+        details: 'Aventura retr\u00f4 brasileira com explora\u00e7\u00e3o, combate lateral e atmosfera inspirada em cl\u00e1ssicos.',
+        tags: ['Retr\u00f4', 'Plataforma']
+      },
+      {
+        id: 'modal_bloodless',
+        title: 'Bloodless',
+        category: 'A\u00e7\u00e3o',
+        studio: "Point N' Sheep",
+        year: '2024',
+        mode: 'Solo',
+        price: 'R$ 39,90',
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1592490/header.jpg',
+        alt: 'Capa de Bloodless com ronin em arte retr\u00f4.',
+        description: 'A\u00e7\u00e3o retr\u00f4 com combate n\u00e3o letal, contra-ataques e estilo samurai.',
+        details: 'Aventura de a\u00e7\u00e3o brasileira baseada em dash-counter, ritmo t\u00e1tico e visual pixel art.',
+        tags: ['Novidade', 'A\u00e7\u00e3o']
+      },
+      {
+        id: 'modal_chroma',
+        title: 'Chroma Squad',
+        category: 'T\u00e1tico',
+        studio: 'Behold Studios',
+        year: '2015',
+        mode: 'Solo',
+        price: 'R$ 49,90',
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/251130/header.jpg',
+        alt: 'Capa de Chroma Squad com her\u00f3is tokusatsu coloridos.',
+        description: 'Monte seu est\u00fadio de tokusatsu e transforme batalhas em epis\u00f3dios.',
+        details: 'Estrat\u00e9gia brasileira com humor, gest\u00e3o de est\u00fadio e combates inspirados em s\u00e9ries de her\u00f3is.',
+        tags: ['Estrat\u00e9gia', 'Retr\u00f4']
+      },
+      {
+        id: 'modal_dodgeball',
+        title: 'Dodgeball Academia',
+        category: 'Esportes',
+        studio: 'Pocket Trap',
+        year: '2021',
+        mode: 'Solo',
+        price: 'R$ 29,90',
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1422420/header.jpg',
+        alt: 'Capa de Dodgeball Academia com personagens em partida de queimada.',
+        description: 'Queimada com humor, poderes especiais e campanha cheia de personalidade.',
+        details: 'Jogo brasileiro de esporte e aventura com partidas din\u00e2micas, progress\u00e3o e visual inspirado em desenho animado.',
+        tags: ['Esportes', 'Aventura']
+      },
+      {
+        id: 'modal_outofspace',
+        title: 'Out of Space',
+        category: 'Cooperativo',
+        studio: 'Behold Studios',
+        year: '2020',
+        mode: 'Solo / Co-op',
+        price: 'R$ 34,90',
+        image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400080/header.jpg',
+        alt: 'Capa de Out of Space com astronautas em uma nave colorida.',
+        description: 'Limpe, organize e sobreviva em uma nave com amigos.',
+        details: 'Party game cooperativo brasileiro com gest\u00e3o de recursos, rotina ca\u00f3tica e partidas curtas.',
+        tags: ['Cooperativo', 'Party']
       },
       {
         id: 'modal_aritana',
         title: 'Aritana e a Pena da Harpia',
         category: 'Plataforma',
+        studio: 'Duaik',
+        year: '2014',
+        mode: 'Solo',
         price: 'R$ 24,90',
-        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/314360/capsule_616x353_portuguese.jpg?t=1698107127',
-        alt: 'Capa de Aritana e a Pena da Harpia com o her\u00f3i empunhando uma arma espiritual na floresta.',
-        description: 'Uma jornada m\u00edstica inspirada nas ra\u00edzes brasileiras.',
-        details: 'Descri\u00e7\u00e3o detalhada do jogo Aritana e a Pena da Harpia e seus recursos.'
-      },
-      {
-        id: 'modal_blazing',
-        title: 'Blazing Chrome',
-        category: 'A\u00e7\u00e3o',
-        price: 'R$ 59,90',
-        image: 'https://fanatical.imgix.net/product/original/4e980171-7b57-403d-84e1-8fbc8caf45f9.jpeg?auto=compress,format&w=870&fit=crop&h=489',
-        alt: 'Capa de Blazing Chrome com soldados futuristas enfrentando rob\u00f4s em um cen\u00e1rio p\u00f3s-apocal\u00edptico.',
-        description: 'Explos\u00f5es retr\u00f4, a\u00e7\u00e3o sem limites.',
-        details: 'Descri\u00e7\u00e3o detalhada do jogo Blazing Chrome e seus recursos.'
-      },
-      {
-        id: 'modal_game4',
-        title: 'Chroma Squad',
-        category: 'A\u00e7\u00e3o',
-        price: 'R$ 49,90',
-        image: 'https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000021093/7eb93f2803a6b051bdb3f184ffa766db3420ae8710e56956484dfdefdec1ee3c',
-        alt: 'Capa de Chroma Squad mostrando um grupo de her\u00f3is tokusatsu posando em trajes coloridos.',
-        description: 'Seja o her\u00f3i da sua pr\u00f3pria s\u00e9rie tokusatsu.',
-        details: 'Detalhes do Jogo 4.'
-      },
-      {
-        id: 'modal_game5',
-        title: 'Dodgeball Academia',
-        category: 'Aventura',
-        price: 'R$ 29,90',
-        image: 'https://assets.nintendo.com/image/upload/ar_16:9,c_lpad,w_1240/b_white/f_auto/q_auto/store/software/switch/70010000040699/98cb32646b2517423fd853890cb03b7220d807bea5c717fd2fe5b828285a6e90',
-        alt: 'Capa de Dodgeball Academia com personagens jogando queimada em estilo de anime.',
-        description: 'Esporte, humor e poderes \u00e9picos no jogo da queimada!',
-        details: 'Detalhes do Jogo 5.'
-      },
-      {
-        id: 'modal_game6',
-        title: 'Fobia St. Dinfna Hotel',
-        category: 'A\u00e7\u00e3o',
-        price: 'R$ 34,90',
-        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1298140/capsule_616x353.jpg?t=1725487910',
-        alt: 'Capa de Fobia St. Dinfna Hotel mostrando um hotel sombrio e uma figura misteriosa no corredor.',
-        description: 'Enfrente seus medos nos corredores da escurid\u00e3o.',
-        details: 'Detalhes do Jogo 6.'
-      },
-      {
-        id: 'modal_game7',
-        title: 'Horizon Chase Turbo',
-        category: 'Corrida',
-        price: 'R$ 39,90',
-        image: 'https://cdn2.unrealengine.com/egs-horizonchaseturbo-aquiris-g1a-00-1920x1080-c164ac12745f.jpg',
-        alt: 'Capa de Horizon Chase Turbo com carros esportivos coloridos em uma corrida ao p\u00f4r do sol.',
-        description: 'A nostalgia da corrida cl\u00e1ssica na velocidade m\u00e1xima.',
-        details: 'Detalhes do Jogo 7.'
-      },
-      {
-        id: 'modal_game8',
-        title: 'Batalha Espacial',
-        category: 'A\u00e7\u00e3o',
-        price: 'R$ 44,90',
-        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/566490/capsule_616x353.jpg?t=1723656168',
-        alt: 'Capa de Keen One Girl Army com a hero\u00edna empunhando uma espada em um labirinto futurista.',
-        description: 'Quebre enigmas, derrote inimigos, salve o mundo.',
-        details: 'Detalhes do Jogo 8.'
-      },
-      {
-        id: 'modal_game9',
-        title: 'M\u00f4nica e a Guarda dos Coelhos',
-        category: 'Aventura',
-        price: 'R$ 49,90',
-        image: 'https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000013431/ff02a45226d91aaabda1f765f7faa337e7d80af6e91b413754cd09094da9a731',
-        alt: 'Capa de M\u00f4nica e a Guarda dos Coelhos com os personagens da Turma da M\u00f4nica defendendo um castelo.',
-        description: 'Divers\u00e3o em equipe com a Turminha mais querida do Brasil.',
-        details: 'Detalhes do Jogo 9.'
-      },
-      {
-        id: 'modal_game10',
-        title: 'No Heroes Here',
-        category: 'A\u00e7\u00e3o',
-        price: 'R$ 29,90',
-        image: 'https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000009826/e8e6a4ece4b1420336302aa89220521dbfa69c1dc6770e159a5bb5578d646530',
-        alt: 'Capa de No Heroes Here com personagens animados defendendo uma fortaleza em pixel art.',
-        description: 'Sem her\u00f3is, s\u00f3 coopera\u00e7\u00e3o - defenda o castelo!',
-        details: 'Detalhes do Jogo 10.'
-      },
-      {
-        id: 'modal_game11',
-        title: 'Out of Space',
-        category: 'Aventura',
-        price: 'R$ 34,90',
-        image: 'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/400080/header.jpg',
-        alt: 'Capa de Out of Space com astronautas limpando uma nave espacial colorida.',
-        description: 'Sobreviva, limpe e coopere no espa\u00e7o!',
-        details: 'Detalhes do Jogo 11.'
-      },
-      {
-        id: 'modal_game12',
-        title: 'Unsighted',
-        category: 'A\u00e7\u00e3o',
-        price: 'R$ 39,90',
-        image: 'https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/store/software/switch/70010000040588/56c5dc511d3529bf5e8bdea15cca3e88c79bcc16e6843d39f3a863bacc412b82',
-        alt: 'Capa de Unsighted com uma guerreira ciborgue empunhando uma espada sob o c\u00e9u noturno.',
-        description: 'A\u00e7\u00e3o, urg\u00eancia e explora\u00e7\u00e3o em um mundo de androides.',
-        details: 'Detalhes do Jogo 12.'
+        image: 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/314360/capsule_616x353_portuguese.jpg',
+        alt: 'Capa de Aritana e a Pena da Harpia com her\u00f3i em floresta.',
+        description: 'Plataforma com inspira\u00e7\u00e3o em mitos brasileiros e desafios de ritmo.',
+        details: 'Aventura brasileira de plataforma com ambienta\u00e7\u00e3o inspirada na cultura ind\u00edgena e foco em movimentos precisos.',
+        tags: ['Plataforma', 'Aventura']
       }
     ];
+
+    const categories = ['Todos'].concat(Array.from(new Set(products.map(function (product) {
+      return product.category;
+    }))));
+
+    function normalizeText(value) {
+      return value
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
 
     function imageFallback(event) {
       event.currentTarget.src = '../img/capa da aba inicial.png';
@@ -157,12 +264,23 @@
         h(
           'div',
           { className: 'iara-product-body' },
-          h('span', { className: 'iara-badge' }, product.category),
+          h(
+            'div',
+            { className: 'iara-product-topline' },
+            h('span', { className: 'iara-badge' }, product.category),
+            h('span', { className: 'iara-product-year' }, product.year)
+          ),
           h('h3', null, product.title),
           h('p', null, product.description),
           h(
             'div',
-            { className: 'mt-auto d-flex justify-content-between align-items-center gap-3' },
+            { className: 'iara-product-meta' },
+            h('span', null, h(Icon, { name: 'building' }), product.studio),
+            h('span', null, h(Icon, { name: 'people-fill' }), product.mode)
+          ),
+          h(
+            'div',
+            { className: 'iara-product-footer' },
             h('span', { className: 'iara-price' }, product.price),
             h(
               'button',
@@ -201,7 +319,14 @@
               'div',
               { className: 'modal-body' },
               h('p', null, product.details),
-              h('p', { className: 'mb-0' }, h('strong', null, 'Pre\u00e7o: '), product.price)
+              h(
+                'dl',
+                { className: 'iara-modal-facts' },
+                h('div', null, h('dt', null, 'Est\u00fadio'), h('dd', null, product.studio)),
+                h('div', null, h('dt', null, 'Categoria'), h('dd', null, product.category)),
+                h('div', null, h('dt', null, 'Modo'), h('dd', null, product.mode)),
+                h('div', null, h('dt', null, 'Pre\u00e7o'), h('dd', null, product.price))
+              )
             ),
             h(
               'div',
@@ -213,31 +338,157 @@
       );
     }
 
+    function FeaturedProducts() {
+      const featured = products.filter(function (product) {
+        return product.featured;
+      }).slice(0, 4);
+
+      return h(
+        'section',
+        { className: 'iara-section' },
+        h(SectionHeader, {
+          title: 'Sele\u00e7\u00e3o arcade BR',
+          description: 'Curadoria com jogos brasileiros de ritmo r\u00e1pido, score, coopera\u00e7\u00e3o e nostalgia.'
+        }),
+        h(
+          'div',
+          { className: 'iara-store-highlight' },
+          featured.map(function (product) {
+            return h(
+              'button',
+              {
+                key: product.id,
+                className: 'iara-highlight-card',
+                type: 'button',
+                'data-bs-target': '#' + product.id,
+                'data-bs-toggle': 'modal'
+              },
+              h('img', { src: product.image, alt: product.title, loading: 'lazy', onError: imageFallback }),
+              h('span', { className: 'iara-badge' }, product.category),
+              h('strong', null, product.title)
+            );
+          })
+        )
+      );
+    }
+
+    function StoreToolbar({ query, setQuery, activeCategory, setActiveCategory }) {
+      return h(
+        'div',
+        { className: 'iara-store-toolbar' },
+        h(
+          'form',
+          {
+            className: 'iara-store-search',
+            role: 'search',
+            onSubmit: function (event) {
+              event.preventDefault();
+            }
+          },
+          h(Icon, { name: 'search' }),
+          h('input', {
+            type: 'search',
+            value: query,
+            placeholder: 'Buscar por jogo, est\u00fadio, categoria ou tag...',
+            'aria-label': 'Buscar jogos na loja',
+            onChange: function (event) {
+              setQuery(event.target.value);
+            }
+          })
+        ),
+        h(
+          'div',
+          { className: 'iara-filter-row', 'aria-label': 'Filtros de categoria' },
+          categories.map(function (category) {
+            return h(
+              'button',
+              {
+                key: category,
+                className: 'iara-filter-pill' + (activeCategory === category ? ' is-active' : ''),
+                type: 'button',
+                onClick: function () {
+                  setActiveCategory(category);
+                }
+              },
+              category
+            );
+          })
+        )
+      );
+    }
+
     function LojaPage() {
+      const [query, setQuery] = useState('');
+      const [activeCategory, setActiveCategory] = useState('Todos');
+
+      const filteredProducts = useMemo(
+        function () {
+          const search = normalizeText(query.trim());
+
+          return products.filter(function (product) {
+            const categoryMatch = activeCategory === 'Todos' || product.category === activeCategory;
+            const searchable = normalizeText([
+              product.title,
+              product.category,
+              product.studio,
+              product.mode,
+              product.year,
+              product.tags.join(' ')
+            ].join(' '));
+            const searchMatch = !search || searchable.includes(search);
+
+            return categoryMatch && searchMatch;
+          });
+        },
+        [query, activeCategory]
+      );
+
       return h(
         Shell,
         { activePage: 'loja' },
         h(PageHero, {
           eyebrow: 'Loja arcade',
           title: 'Jogos brasileiros em destaque',
-          description: 'Explore os melhores games arcade brasileiros e apoie produ\u00e7\u00f5es nacionais.',
+          description: 'Explore uma curadoria maior de jogos nacionais com energia de fliperama, pixel art, coop local, corrida e a\u00e7\u00e3o retr\u00f4.',
           icon: 'controller'
         }),
+        h(
+          'section',
+          { className: 'iara-kpi-grid', 'aria-label': 'Resumo da loja' },
+          h('div', { className: 'iara-kpi' }, h('strong', null, products.length), h('span', null, 'jogos no cat\u00e1logo')),
+          h('div', { className: 'iara-kpi' }, h('strong', null, categories.length - 1), h('span', null, 'categorias')),
+          h('div', { className: 'iara-kpi' }, h('strong', null, 'BR'), h('span', null, 'est\u00fadios nacionais')),
+          h('div', { className: 'iara-kpi' }, h('strong', null, 'Arcade'), h('span', null, 'curadoria principal'))
+        ),
+        h(FeaturedProducts),
         h(
           'section',
           { className: 'iara-section' },
           h(SectionHeader, {
             title: 'Cat\u00e1logo da loja',
-            description: 'Os bot\u00f5es de compra continuam abrindo os mesmos detalhes em modal.',
-            aside: h('span', { className: 'iara-badge' }, products.length + ' jogos')
+            description: 'Jogos agrupados por g\u00eanero, est\u00fadio, estilo e energia de fliperama.',
+            aside: h('span', { className: 'iara-badge' }, filteredProducts.length + ' de ' + products.length + ' jogos')
           }),
-          h(
-            'div',
-            { className: 'iara-card-grid' },
-            products.map(function (product) {
-              return h(ProductCard, { key: product.id, product: product });
-            })
-          )
+          h(StoreToolbar, {
+            query: query,
+            setQuery: setQuery,
+            activeCategory: activeCategory,
+            setActiveCategory: setActiveCategory
+          }),
+          filteredProducts.length
+            ? h(
+                'div',
+                { className: 'iara-card-grid' },
+                filteredProducts.map(function (product) {
+                  return h(ProductCard, { key: product.id, product: product });
+                })
+              )
+            : h(
+                'div',
+                { className: 'empty-state' },
+                h('h3', null, 'Nenhum jogo encontrado'),
+                h('p', null, 'Tente remover filtros ou buscar por outro est\u00fadio, categoria ou estilo.')
+              )
         ),
         products.map(function (product) {
           return h(ProductModal, { key: product.id + '-modal', product: product });

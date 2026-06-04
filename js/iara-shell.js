@@ -9,6 +9,8 @@
     { key: 'loja', label: 'Loja', href: 'loja.html', icon: 'controller' },
     { key: 'suporte', label: 'Suporte', href: 'suporte.html', icon: 'life-preserver' },
     { key: 'sobre', label: 'Sobre', href: 'sobre.html', icon: 'info-circle-fill' },
+    { key: 'cadastro', label: 'Cadastro', href: 'cadastro.html', icon: 'person-plus-fill' },
+    { key: 'login', label: 'Login', href: 'login.html', icon: 'box-arrow-in-right' },
     { key: 'fase6', label: 'Fase 6', href: 'fase6.html', icon: 'diagram-3-fill' }
   ];
 
@@ -105,6 +107,12 @@
             { className: cx('iara-action', activePage === 'login' && 'is-primary'), href: 'login.html' },
             h(Icon, { name: 'box-arrow-in-right' }),
             h('span', null, 'Entrar')
+          ),
+          h(
+            'a',
+            { className: cx('iara-action', activePage === 'cadastro' && 'is-primary'), href: 'cadastro.html' },
+            h(Icon, { name: 'person-plus-fill' }),
+            h('span', null, 'Criar conta')
           )
         )
       )
