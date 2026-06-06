@@ -19,6 +19,7 @@
   <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js" crossorigin></script>
   <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
   <script src="../js/iara-shell.js"></script>
+  <script src="../js/carrinho.js"></script>
   <script>
     const { h, Shell, PageHero, SectionHeader, Icon, render } = window.IaraUI;
     const { useMemo, useState } = React;
@@ -256,7 +257,7 @@
       event.currentTarget.src = '../img/capa da aba inicial.png';
     }
 
-    function ProductCard({ product }) {
+    function ProductCard({ product, onAddToCart }) {
       return h(
         'article',
         { className: 'iara-product-card h-100' },
@@ -283,22 +284,39 @@
             { className: 'iara-product-footer' },
             h('span', { className: 'iara-price' }, product.price),
             h(
-              'button',
-              {
-                className: 'btn iara-btn',
-                type: 'button',
-                'data-bs-target': '#' + product.id,
-                'data-bs-toggle': 'modal'
-              },
-              h(Icon, { name: 'cart-fill' }),
-              'Comprar'
+              'div',
+              { className: 'iara-product-actions' },
+              h(
+                'button',
+                {
+                  className: 'btn iara-btn is-secondary',
+                  type: 'button',
+                  title: 'Ver detalhes',
+                  'aria-label': 'Ver detalhes de ' + product.title,
+                  'data-bs-target': '#' + product.id,
+                  'data-bs-toggle': 'modal'
+                },
+                h(Icon, { name: 'info-circle-fill' })
+              ),
+              h(
+                'button',
+                {
+                  className: 'btn iara-btn',
+                  type: 'button',
+                  onClick: function () {
+                    onAddToCart(product);
+                  }
+                },
+                h(Icon, { name: 'cart-plus-fill' }),
+                'Adicionar'
+              )
             )
           )
         )
       );
     }
 
-    function ProductModal({ product }) {
+    function ProductModal({ product, onAddToCart }) {
       const labelId = product.id + '_label';
       return h(
         'div',
@@ -331,8 +349,37 @@
             h(
               'div',
               { className: 'modal-footer' },
-              h('a', { className: 'btn iara-btn', href: '#' }, h(Icon, { name: 'cart-plus-fill' }), 'Adicionar ao carrinho')
+              h('a', { className: 'btn iara-btn is-secondary', href: 'carrinho.html' }, h(Icon, { name: 'bag-check-fill' }), 'Ver carrinho'),
+              h(
+                'button',
+                {
+                  className: 'btn iara-btn',
+                  type: 'button',
+                  onClick: function () {
+                    onAddToCart(product);
+                  }
+                },
+                h(Icon, { name: 'cart-plus-fill' }),
+                'Adicionar ao carrinho'
+              )
             )
+          )
+        )
+      );
+    }
+
+    function StoreFeedback() {
+      return h(
+        'div',
+        { className: 'toast-container position-fixed bottom-0 end-0 p-3' },
+        h(
+          'div',
+          { id: 'toastCarrinho', className: 'toast text-bg-success border-0', role: 'alert', 'aria-live': 'assertive', 'aria-atomic': 'true' },
+          h(
+            'div',
+            { className: 'd-flex' },
+            h('div', { className: 'toast-body' }, h('strong', { id: 'toastCarrinhoProduto' }, 'Jogo'), ' adicionado ao carrinho.'),
+            h('button', { type: 'button', className: 'btn-close btn-close-white me-2 m-auto', 'data-bs-dismiss': 'toast', 'aria-label': 'Fechar' })
           )
         )
       );
@@ -421,6 +468,17 @@
       const [query, setQuery] = useState('');
       const [activeCategory, setActiveCategory] = useState('Todos');
 
+      function addToCart(product) {
+        window.IaraCart.addItem(product);
+        const productLabel = document.getElementById('toastCarrinhoProduto');
+        const toastElement = document.getElementById('toastCarrinho');
+
+        if (productLabel) productLabel.textContent = product.title;
+        if (window.bootstrap && toastElement) {
+          window.bootstrap.Toast.getOrCreateInstance(toastElement).show();
+        }
+      }
+
       const filteredProducts = useMemo(
         function () {
           const search = normalizeText(query.trim());
@@ -480,7 +538,7 @@
                 'div',
                 { className: 'iara-card-grid' },
                 filteredProducts.map(function (product) {
-                  return h(ProductCard, { key: product.id, product: product });
+                  return h(ProductCard, { key: product.id, product: product, onAddToCart: addToCart });
                 })
               )
             : h(
@@ -491,8 +549,9 @@
               )
         ),
         products.map(function (product) {
-          return h(ProductModal, { key: product.id + '-modal', product: product });
-        })
+          return h(ProductModal, { key: product.id + '-modal', product: product, onAddToCart: addToCart });
+        }),
+        h(StoreFeedback)
       );
     }
 

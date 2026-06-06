@@ -7,6 +7,7 @@
   const navItems = [
     { key: 'inicio', label: 'In\u00edcio', href: '../index.html', icon: 'house-fill' },
     { key: 'loja', label: 'Loja', href: 'loja.html', icon: 'controller' },
+    { key: 'carrinho', label: 'Carrinho', href: 'carrinho.html', icon: 'cart-fill' },
     { key: 'suporte', label: 'Suporte', href: 'suporte.html', icon: 'life-preserver' },
     { key: 'sobre', label: 'Sobre', href: 'sobre.html', icon: 'info-circle-fill' },
     { key: 'cadastro', label: 'Cadastro', href: 'cadastro.html', icon: 'person-plus-fill' },

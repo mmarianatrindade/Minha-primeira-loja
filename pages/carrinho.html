@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#08111f">
+  <title>IARA GAMES - Carrinho</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Audiowide&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../css/custom.css" rel="stylesheet">
+</head>
+<body class="iara-react-page">
+  <a class="iara-skip-link" href="#conteudo">Pular para o conte&uacute;do</a>
+  <div id="root"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="../js/iara-shell.js"></script>
+  <script src="../js/carrinho.js"></script>
+  <script>
+    const { h, Shell, PageHero, SectionHeader, Icon, render } = window.IaraUI;
+    const { useEffect, useMemo, useState } = React;
+
+    function imageFallback(event) {
+      event.currentTarget.src = '../img/capa da aba inicial.png';
+    }
+
+    function CartItem({ item, onQuantityChange, onRemove }) {
+      return h(
+        'article',
+        { className: 'iara-cart-item' },
+        h('img', { className: 'iara-cart-media', src: item.image, alt: 'Capa de ' + item.title, loading: 'lazy', onError: imageFallback }),
+        h(
+          'div',
+          { className: 'iara-cart-details' },
+          h('span', { className: 'iara-badge' }, item.category),
+          h('h3', null, item.title),
+          h('p', null, item.studio),
+          h('strong', { className: 'iara-price' }, item.priceLabel)
+        ),
+        h(
+          'div',
+          { className: 'iara-quantity-control', 'aria-label': 'Quantidade de ' + item.title },
+          h(
+            'button',
+            {
+              type: 'button',
+              className: 'btn iara-btn is-secondary',
+              disabled: item.quantity <= 1,
+              onClick: function () {
+                onQuantityChange(item.id, item.quantity - 1);
+              },
+              'aria-label': 'Diminuir quantidade'
+            },
+            h(Icon, { name: 'dash-lg' })
+          ),
+          h('input', {
+            type: 'number',
+            min: 1,
+            max: 99,
+            value: item.quantity,
+            onChange: function (event) {
+              onQuantityChange(item.id, event.target.value);
+            },
+            'aria-label': 'Quantidade'
+          }),
+          h(
+            'button',
+            {
+              type: 'button',
+              className: 'btn iara-btn is-secondary',
+              onClick: function () {
+                onQuantityChange(item.id, item.quantity + 1);
+              },
+              'aria-label': 'Aumentar quantidade'
+            },
+            h(Icon, { name: 'plus-lg' })
+          )
+        ),
+        h(
+          'div',
+          { className: 'iara-cart-line-total' },
+          h('strong', null, window.IaraCart.formatCurrency(item.priceValue * item.quantity)),
+          h(
+            'button',
+            {
+              type: 'button',
+              className: 'btn iara-btn is-secondary',
+              onClick: function () {
+                onRemove(item.id);
+              }
+            },
+            h(Icon, { name: 'trash3-fill' }),
+            'Remover'
+          )
+        )
+      );
+    }
+
+    function EmptyCart() {
+      return h(
+        'div',
+        { className: 'iara-empty-cart' },
+        h(Icon, { name: 'cart-x-fill' }),
+        h('h3', null, 'Carrinho vazio'),
+        h('p', null, 'Escolha jogos na loja para montar seu pedido.'),
+        h('a', { className: 'btn iara-btn', href: 'loja.html' }, h(Icon, { name: 'controller' }), 'Ir para loja')
+      );
+    }
+
+    function OrderSummary({ coupon, discount, items, onCheckout, onClear, setCoupon, total }) {
+      const summary = window.IaraCart.getSummary(items);
+      return h(
+        'aside',
+        { className: 'iara-panel iara-cart-summary' },
+        h('h2', { className: 'h5 fw-bold mb-3' }, 'Resumo do pedido'),
+        h(
+          'dl',
+          { className: 'iara-summary-list' },
+          h('div', null, h('dt', null, 'Itens'), h('dd', null, summary.totalQuantity)),
+          h('div', null, h('dt', null, 'Subtotal'), h('dd', null, summary.subtotalLabel)),
+          h('div', null, h('dt', null, 'Desconto'), h('dd', null, window.IaraCart.formatCurrency(discount))),
+          h('div', { className: 'is-total' }, h('dt', null, 'Total'), h('dd', null, window.IaraCart.formatCurrency(total)))
+        ),
+        h(
+          'label',
+          { className: 'form-label', htmlFor: 'cupom' },
+          'Cupom'
+        ),
+        h('input', {
+          id: 'cupom',
+          className: 'form-control mb-3',
+          value: coupon,
+          placeholder: 'IARA10',
+          onChange: function (event) {
+            setCoupon(event.target.value.toUpperCase());
+          }
+        }),
+        h(
+          'div',
+          { className: 'd-grid gap-2' },
+          h(
+            'button',
+            { className: 'btn iara-btn', type: 'button', disabled: !items.length, onClick: onCheckout },
+            h(Icon, { name: 'bag-check-fill' }),
+            'Finalizar pedido'
+          ),
+          h(
+            'button',
+            { className: 'btn iara-btn is-secondary', type: 'button', disabled: !items.length, onClick: onClear },
+            h(Icon, { name: 'x-circle-fill' }),
+            'Limpar carrinho'
+          )
+        )
+      );
+    }
+
+    function ConfirmationModal({ order, onConfirm }) {
+      const total = order ? window.IaraCart.formatCurrency(order.total) : 'R$ 0,00';
+      const quantity = order ? order.quantity : 0;
+
+      return h(
+        'div',
+        { className: 'modal fade', id: 'modalPedido', tabIndex: -1, 'aria-labelledby': 'modalPedidoLabel', 'aria-hidden': 'true' },
+        h(
+          'div',
+          { className: 'modal-dialog modal-dialog-centered' },
+          h(
+            'div',
+            { className: 'modal-content' },
+            h(
+              'div',
+              { className: 'modal-header' },
+              h('h2', { className: 'modal-title fs-5', id: 'modalPedidoLabel' }, 'Pedido pronto'),
+              h('button', { type: 'button', className: 'btn-close', 'data-bs-dismiss': 'modal', 'aria-label': 'Fechar' })
+            ),
+            h(
+              'div',
+              { className: 'modal-body' },
+              h('p', { className: 'helper-muted mb-3' }, 'Seu pedido foi validado para checkout.'),
+              h(
+                'dl',
+                { className: 'iara-modal-facts' },
+                h('div', null, h('dt', null, 'Jogos'), h('dd', null, quantity)),
+                h('div', null, h('dt', null, 'Total'), h('dd', null, total))
+              )
+            ),
+            h(
+              'div',
+              { className: 'modal-footer' },
+              h('button', { type: 'button', className: 'btn iara-btn is-secondary', 'data-bs-dismiss': 'modal' }, 'Continuar comprando'),
+              h('button', { type: 'button', className: 'btn iara-btn', 'data-bs-dismiss': 'modal', onClick: onConfirm }, h(Icon, { name: 'check2-circle' }), 'Confirmar')
+            )
+          )
+        )
+      );
+    }
+
+    function CarrinhoPage() {
+      const [items, setItems] = useState(window.IaraCart.getItems());
+      const [coupon, setCoupon] = useState('');
+      const [order, setOrder] = useState(null);
+
+      const summary = useMemo(function () {
+        return window.IaraCart.getSummary(items);
+      }, [items]);
+
+      const discount = coupon.trim() === 'IARA10' ? summary.subtotal * 0.1 : 0;
+      const total = Math.max(0, summary.subtotal - discount);
+
+      function syncItems(nextItems) {
+        setItems(nextItems || window.IaraCart.getItems());
+      }
+
+      function updateQuantity(id, quantity) {
+        syncItems(window.IaraCart.updateQuantity(id, quantity));
+      }
+
+      function removeItem(id) {
+        syncItems(window.IaraCart.removeItem(id));
+      }
+
+      function clearCart() {
+        setCoupon('');
+        syncItems(window.IaraCart.clear());
+      }
+
+      function checkout() {
+        setOrder({
+          quantity: summary.totalQuantity,
+          total: total
+        });
+
+        const modalElement = document.getElementById('modalPedido');
+        if (window.bootstrap && modalElement) {
+          window.bootstrap.Modal.getOrCreateInstance(modalElement).show();
+        }
+      }
+
+      useEffect(function () {
+        function handleCartChange(event) {
+          syncItems(event.detail.items);
+        }
+
+        window.addEventListener('iara-cart-change', handleCartChange);
+        return function () {
+          window.removeEventListener('iara-cart-change', handleCartChange);
+        };
+      }, []);
+
+      return h(
+        Shell,
+        { activePage: 'carrinho' },
+        h(PageHero, {
+          eyebrow: 'Carrinho',
+          title: 'Seu carrinho',
+          description: 'Jogos selecionados, quantidades e total do pedido em uma tela direta.',
+          icon: 'cart-fill'
+        }),
+        h(
+          'section',
+          { className: 'iara-section' },
+          h(SectionHeader, {
+            title: 'Compra atual',
+            description: items.length ? 'Revise os itens antes de fechar o pedido.' : 'Nenhum jogo selecionado ainda.',
+            aside: h('span', { className: 'iara-badge' }, summary.totalQuantity + ' itens')
+          }),
+          h(
+            'div',
+            { className: 'iara-checkout-grid' },
+            h(
+              'div',
+              { className: 'iara-panel' },
+              items.length
+                ? h(
+                    'div',
+                    { className: 'iara-cart-list' },
+                    items.map(function (item) {
+                      return h(CartItem, {
+                        key: item.id,
+                        item: item,
+                        onQuantityChange: updateQuantity,
+                        onRemove: removeItem
+                      });
+                    })
+                  )
+                : h(EmptyCart)
+            ),
+            h(OrderSummary, {
+              coupon: coupon,
+              discount: discount,
+              items: items,
+              onCheckout: checkout,
+              onClear: clearCart,
+              setCoupon: setCoupon,
+              total: total
+            })
+          )
+        ),
+        h(ConfirmationModal, {
+          order: order,
+          onConfirm: clearCart
+        })
+      );
+    }
+
+    render(h(CarrinhoPage));
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

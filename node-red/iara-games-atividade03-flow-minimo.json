@@ -1,0 +1,135 @@
+[
+  {
+    "id": "tab_iara_atividade03_min",
+    "type": "tab",
+    "label": "Iara Games - Atividade 03 Simples",
+    "disabled": false,
+    "info": "Painel simples para a Atividade 03: catálogo de jogos com formulário, dados simulados e visualização no dashboard."
+  },
+  {
+    "id": "ui_tab_iara_min",
+    "type": "ui_tab",
+    "name": "Iara Games",
+    "icon": "videogame_asset",
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_group_busca_min",
+    "type": "ui_group",
+    "name": "Busca de Jogos",
+    "tab": "ui_tab_iara_min",
+    "order": 1,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ui_group_resultado_min",
+    "type": "ui_group",
+    "name": "Resultado",
+    "tab": "ui_tab_iara_min",
+    "order": 2,
+    "disp": true,
+    "width": "6",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "inject_carregar_min",
+    "type": "inject",
+    "z": "tab_iara_atividade03_min",
+    "name": "Carregar jogos",
+    "props": [
+      { "p": "payload" },
+      { "p": "topic", "vt": "str" }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 0.5,
+    "topic": "load",
+    "payload": "",
+    "payloadType": "str",
+    "x": 150,
+    "y": 120,
+    "wires": [["fn_jogos_min"]]
+  },
+  {
+    "id": "ui_form_busca_min",
+    "type": "ui_form",
+    "z": "tab_iara_atividade03_min",
+    "name": "Formulário de busca",
+    "label": "Buscar jogo",
+    "group": "ui_group_busca_min",
+    "order": 1,
+    "width": 6,
+    "height": 4,
+    "options": [
+      {
+        "label": "Nome do jogo",
+        "value": "nome",
+        "type": "text",
+        "required": false,
+        "rows": null
+      },
+      {
+        "label": "Categoria: Todos, Ação, Aventura, RPG ou Corrida",
+        "value": "categoria",
+        "type": "text",
+        "required": false,
+        "rows": null
+      }
+    ],
+    "formValue": {
+      "nome": "",
+      "categoria": "Todos"
+    },
+    "payload": "",
+    "submit": "Buscar",
+    "cancel": "Limpar",
+    "topic": "buscar",
+    "topicType": "str",
+    "splitLayout": false,
+    "className": "",
+    "x": 150,
+    "y": 180,
+    "wires": [["fn_jogos_min"]]
+  },
+  {
+    "id": "fn_jogos_min",
+    "type": "function",
+    "z": "tab_iara_atividade03_min",
+    "name": "Filtrar dados simulados",
+    "func": "const jogos = [\n    { nome: 'Guardião da Floresta', categoria: 'Aventura', preco: 'R$ 49,90', status: 'Disponível' },\n    { nome: 'Corrida Neon', categoria: 'Corrida', preco: 'R$ 39,90', status: 'Disponível' },\n    { nome: 'Reino dos Códigos', categoria: 'RPG', preco: 'R$ 59,90', status: 'Em breve' },\n    { nome: 'Arena Pixel', categoria: 'Ação', preco: 'R$ 29,90', status: 'Disponível' }\n];\n\nlet nome = '';\nlet categoria = 'Todos';\n\nif (msg.topic === 'buscar' && msg.payload) {\n    nome = String(msg.payload.nome || '').toLowerCase();\n    categoria = String(msg.payload.categoria || 'Todos');\n}\n\nconst resultado = jogos.filter(jogo => {\n    const nomeOk = !nome || jogo.nome.toLowerCase().includes(nome);\n    const categoriaOk = categoria.toLowerCase() === 'todos' || jogo.categoria.toLowerCase() === categoria.toLowerCase();\n    return nomeOk && categoriaOk;\n});\n\nmsg.payload = { total: resultado.length, jogos: resultado };\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 150,
+    "wires": [["ui_template_resultado_min"]]
+  },
+  {
+    "id": "ui_template_resultado_min",
+    "type": "ui_template",
+    "z": "tab_iara_atividade03_min",
+    "group": "ui_group_resultado_min",
+    "name": "Lista de jogos",
+    "order": 1,
+    "width": 6,
+    "height": 8,
+    "format": "<style>\n.iara-card {\n  background: #1f2937;\n  color: white;\n  border-left: 5px solid #7c3aed;\n  border-radius: 8px;\n  padding: 12px;\n  margin-bottom: 10px;\n  font-family: Arial, sans-serif;\n}\n.iara-card h3 { margin: 0 0 6px 0; }\n.iara-info { color: #d1d5db; }\n</style>\n\n<div>\n  <h2>Catálogo Iara Games</h2>\n  <p>{{msg.payload.total}} jogo(s) encontrado(s)</p>\n\n  <div class=\"iara-card\" ng-repeat=\"jogo in msg.payload.jogos\">\n    <h3>{{jogo.nome}}</h3>\n    <div class=\"iara-info\">Categoria: {{jogo.categoria}}</div>\n    <div class=\"iara-info\">Preço: {{jogo.preco}}</div>\n    <div class=\"iara-info\">Status: {{jogo.status}}</div>\n  </div>\n\n  <p ng-if=\"msg.payload.jogos.length === 0\">Nenhum jogo encontrado.</p>\n</div>",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 660,
+    "y": 150,
+    "wires": [[]]
+  }
+]

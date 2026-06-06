@@ -253,6 +253,12 @@
             ),
             h(
               "a",
+              { className: "login-link", href: "pages/carrinho.html" },
+              h(Icon, { name: "cart-fill" }),
+              h("span", null, "Carrinho")
+            ),
+            h(
+              "a",
               { className: "login-link", href: "pages/cadastro.html" },
               h(Icon, { name: "person-plus-fill" }),
               h("span", null, "Cadastro")
@@ -296,6 +302,7 @@
             { className: "nav-group", "aria-label": "Menu principal" },
             h("a", { className: "side-link is-active", href: "index.html" }, h(Icon, { name: "house-fill" }), h("span", null, "In\u00edcio")),
             h("a", { className: "side-link", href: "pages/loja.html" }, h(Icon, { name: "controller" }), h("span", null, "Loja")),
+            h("a", { className: "side-link", href: "pages/carrinho.html" }, h(Icon, { name: "cart-fill" }), h("span", null, "Carrinho")),
             h("a", { className: "side-link", href: "pages/sobre.html" }, h(Icon, { name: "info-circle-fill" }), h("span", null, "Sobre")),
             h("a", { className: "side-link", href: "pages/suporte.html" }, h(Icon, { name: "life-preserver" }), h("span", null, "Suporte")),
             h("a", { className: "side-link", href: "pages/cadastro.html" }, h(Icon, { name: "person-plus-fill" }), h("span", null, "Cadastro"))

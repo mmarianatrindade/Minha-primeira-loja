@@ -1,13 +1,4 @@
-/*
-  IARA GAMES — Suporte (Atividade 01: Interação)
-  Interações implementadas:
-  1) Validação Bootstrap + regras extras (nome/mensagem/pedido/plataforma)
-  2) Campos condicionais por categoria (Compra -> Pedido | Técnico -> Plataforma)
-  3) Contador de caracteres + progresso do formulário
-  4) Autosave de rascunho (localStorage) + botão Limpar
-  5) Simulação de envio com spinner + Toast + Modal de resumo (Bootstrap)
-  6) FAQ com busca em tempo real
-*/
+
 
 (function () {
   'use strict';
